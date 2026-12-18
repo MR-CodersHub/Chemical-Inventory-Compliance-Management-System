@@ -59,7 +59,7 @@
       unit: 'L',
       zoneId: 'ZONE-A',
       zoneName: 'Flammable Bunker A-01',
-      storageTemp: '15–20 °C',
+      storageTemp: '15–20 CC',
       batch: 'CT-AC-8841',
       expiry: isoOffsetDays(214),
       boilingPoint: '56.0 °C',

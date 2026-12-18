@@ -182,7 +182,7 @@
       });
     }
 
-    qs('#sdsDrawerCas', backdrop).textContent = `CAS ${chem.cas} Â· ${chem.formula} Â· ${chem.batch}`;
+    qs('#sdsDrawerCas', backdrop).textContent = `CAS ${chem.cas} · ${chem.formula} · ${chem.batch}`;
     qs('#sdsDrawerTitle', backdrop).textContent = chem.name;
 
     const exp = Store.getExpiryStatus(chem);
@@ -197,7 +197,7 @@
             <span class="badge badge-info">${chem.zoneId}</span>
           </div>
           <div class="font-mono" style="font-size:0.84rem;color:var(--ink-secondary);">
-            Stock: <strong>${chem.quantity} / ${chem.capacity} ${chem.unit}</strong> (${pct}%) Â· Temp: ${chem.storageTemp}
+            Stock: <strong>${chem.quantity} / ${chem.capacity} ${chem.unit}</strong> (${pct}%) · Temp: ${chem.storageTemp}
           </div>
         </div>
         <div class="ghs-diamond-row">
@@ -540,7 +540,7 @@
         });
       }
 
-      // Profile dropdown (Login Â· User Dashboard Â· Admin Dashboard)
+      // Profile dropdown (Login · User Dashboard · Admin Dashboard)
       const profileMenu = qs('#ctProfileMenu', headerTarget);
       const profileBtn = qs('#ctProfileBtn', headerTarget);
       const profileDropdown = qs('#ctProfileDropdown', headerTarget);
@@ -580,7 +580,7 @@
         mount.innerHTML = `
           <footer class="ct-footer">
             <div class="ct-footer-bottom" style="margin-top:0;padding-top:0;border-top:none;">
-              <span>ChemTrack Â· Chemical Inventory &amp; Compliance System</span>
+              <span>ChemTrack · Chemical Inventory &amp; Compliance System</span>
               <div style="display:flex;gap:14px;flex-wrap:wrap;">
                 <a href="index.html">Home</a>
                 <a href="inventory.html">SDS Vault</a>
@@ -634,8 +634,8 @@
               </div>
             </div>
             <div class="ct-footer-bottom">
-              <span>Â© 2026 ChemTrack Systems Â· OSHA HazCom 2012 Â· EU REACH Â· ISO 45001</span>
-              <span>PORCELAIN PYREX Â· CARBON REACTOR Â· CLIENT LEDGER SYNC</span>
+              <span>© 2026 ChemTrack Systems · OSHA HazCom 2012 · EU REACH · ISO 45001</span>
+              <span>PORCELAIN PYREX · CARBON REACTOR · CLIENT LEDGER SYNC</span>
             </div>
           </footer>
         `;
@@ -1454,7 +1454,7 @@
           activeMoleculeCtrl.setMolecule(key);
           const meta = global.ChemMolecule.MOLECULES[key];
           const label = qs('#heroMolLabel');
-          if (label && meta) label.textContent = `${meta.name} Â· CAS ${meta.cas}`;
+          if (label && meta) label.textContent = `${meta.name} · CAS ${meta.cas}`;
         });
       });
     }
@@ -1476,9 +1476,9 @@
           <div class="hero-search-hit" data-open-sds="${c.id}" data-cursor="SDS">
             <div>
               <strong>${escapeHtml(c.name)}</strong>
-              <span class="font-mono" style="font-size:0.78rem;color:var(--ink-muted);margin-left:8px;">CAS ${c.cas} Â· ${c.formula}</span>
+              <span class="font-mono" style="font-size:0.78rem;color:var(--ink-muted);margin-left:8px;">CAS ${c.cas} · ${c.formula}</span>
             </div>
-            <span class="badge ${hazardBadgeClass(c.hazardClass)}">${c.quantity} ${c.unit} Â· View SDS</span>
+            <span class="badge ${hazardBadgeClass(c.hazardClass)}">${c.quantity} ${c.unit} · View SDS</span>
           </div>
         `).join('');
       }
@@ -1513,7 +1513,7 @@
             <article class="glass-card chem-card ${spanClass}" data-cursor="SDS">
               <div class="chem-card-top">
                 <div>
-                  <span class="mono-tag" style="color:var(--ink-muted);">CAS ${c.cas} Â· ${c.zoneId}</span>
+                  <span class="mono-tag" style="color:var(--ink-muted);">CAS ${c.cas} · ${c.zoneId}</span>
                   <h3 style="margin-top:4px;font-size:1.15rem;">${escapeHtml(c.name)}</h3>
                 </div>
                 <span class="badge ${hazardBadgeClass(c.hazardClass)}">${c.hazardClass}</span>
@@ -1522,7 +1522,7 @@
                 ${renderLiquidTankSVG(pct, c.hazardClass, 'home-' + c.id)}
                 <div style="flex:1;min-width:0;">
                   <div class="font-mono" style="font-size:1.35rem;font-weight:700;">${c.quantity} <span style="font-size:0.85rem;color:var(--ink-muted);">/ ${c.capacity} ${c.unit}</span></div>
-                  <div class="font-mono" style="font-size:0.75rem;color:var(--ink-muted);margin:4px 0 10px;">Batch ${c.batch} Â· ${c.storageTemp}</div>
+                  <div class="font-mono" style="font-size:0.75rem;color:var(--ink-muted);margin:4px 0 10px;">Batch ${c.batch} · ${c.storageTemp}</div>
                   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                     <span class="badge ${exp.badge}">${exp.label}</span>
                     <button type="button" class="btn btn-glass btn-sm" data-open-sds="${c.id}">16-Sec SDS</button>
@@ -1599,9 +1599,9 @@
     if (waveCanvas) {
       const wCtx = waveCanvas.getContext('2d');
       const SCENARIOS = {
-        baseline: { amp: 20, freq: 0.025, color1: '#0F766E', color2: '#0F4C81', badge: 'badge-safe', status: 'NOMINAL Â· 0.02 ppm VOC', action: 'All 4 zones within nominal TLV limits. Fume hood exhaust running at 112 fpm.' },
-        vapor:    { amp: 46, freq: 0.055, color1: '#D97706', color2: '#0F4C81', badge: 'badge-warn', status: 'ELEVATED Â· 18.4 ppm ACETONE', action: 'Auto-Triggered: Zone A EX-Proof purge fan boosted to 180 fpm Â· Acetone SDS queued.' },
-        cryo:     { amp: 58, freq: 0.072, color1: '#BE123C', color2: '#B4533C', badge: 'badge-hazard', status: 'CRITICAL Â· ZONE B THERMAL DRIFT', action: 'Auto-Triggered: Peroxide Vault B backup chiller engaged Â· EHS Officer paged.' }
+        baseline: { amp: 20, freq: 0.025, color1: '#0F766E', color2: '#0F4C81', badge: 'badge-safe', status: 'NOMINAL · 0.02 ppm VOC', action: 'All 4 zones within nominal TLV limits. Fume hood exhaust running at 112 fpm.' },
+        vapor:    { amp: 46, freq: 0.055, color1: '#D97706', color2: '#0F4C81', badge: 'badge-warn', status: 'ELEVATED · 18.4 ppm ACETONE', action: 'Auto-Triggered: Zone A EX-Proof purge fan boosted to 180 fpm · Acetone SDS queued.' },
+        cryo:     { amp: 58, freq: 0.072, color1: '#BE123C', color2: '#B4533C', badge: 'badge-hazard', status: 'CRITICAL · ZONE B THERMAL DRIFT', action: 'Auto-Triggered: Peroxide Vault B backup chiller engaged · EHS Officer paged.' }
       };
       let currentMode = 'baseline';
       let phase = 0;
@@ -1706,7 +1706,7 @@
       inlineSdsMount.innerHTML = `
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center;margin-bottom:18px;">
           <div>
-            <span class="mono-tag" style="color:var(--accent-coral);">Inline Vault Preview Â· CAS ${chem.cas}</span>
+            <span class="mono-tag" style="color:var(--accent-coral);">Inline Vault Preview · CAS ${chem.cas}</span>
             <h3 style="margin-top:4px;">${escapeHtml(chem.name)} (${chem.formula})</h3>
             <p style="font-size:0.88rem;margin-top:4px;">${escapeHtml(chem.hStatements)}</p>
           </div>
@@ -1718,7 +1718,7 @@
         <div class="grid-4">
           ${chem.sds.slice(0, 4).map(sec => `
             <div class="sds-section-box">
-              <h4>Sec ${String(sec.num).padStart(2, '0')} Â· ${escapeHtml(sec.title)}</h4>
+              <h4>Sec ${String(sec.num).padStart(2, '0')} · ${escapeHtml(sec.title)}</h4>
               <p style="font-size:0.82rem;">${escapeHtml(sec.body)}</p>
             </div>
           `).join('')}
@@ -1762,7 +1762,7 @@
                   <div>
                     <span class="mono-tag" style="color:var(--ink-muted);">CAS ${c.cas}</span>
                     <h3 style="font-size:1.08rem;margin-top:2px;">${escapeHtml(c.name)}</h3>
-                    <span class="font-mono" style="font-size:0.76rem;color:var(--ink-secondary);">${c.formula} Â· ${c.purity}</span>
+                    <span class="font-mono" style="font-size:0.76rem;color:var(--ink-secondary);">${c.formula} · ${c.purity}</span>
                   </div>
                 </div>
                 <span class="badge ${hazardBadgeClass(c.hazardClass)}">${c.hazardClass}</span>
@@ -1800,7 +1800,7 @@
             </div>
             <h4 style="font-size:1rem;margin-bottom:10px;">${escapeHtml(z.name)}</h4>
             <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.86rem;">
-              <span>Temp: <strong class="zone-live-temp">${z.currentTemp.toFixed(1)} Â°C</strong></span>
+              <span>Temp: <strong class="zone-live-temp">${z.currentTemp.toFixed(1)} CC</strong></span>
               <span>RH: <strong>${z.humidity}%</strong></span>
             </div>
             <div class="font-mono" style="font-size:0.74rem;color:var(--ink-muted);margin-top:6px;">${escapeHtml(z.ventilation)}</div>
@@ -1895,7 +1895,7 @@
         const base = parseFloat(el.textContent);
         if (!Number.isNaN(base)) {
           const delta = (Math.random() - 0.5) * 0.2;
-          el.textContent = (base + delta).toFixed(1) + ' Â°C';
+          el.textContent = (base + delta).toFixed(1) + ' °C';
         }
       });
     }, 4000);
@@ -1904,7 +1904,7 @@
     const nfpaState = { health: 2, flam: 3, instab: 0, spec: 'â€”' };
     const NFPA_NOTES = {
       health: ['0: Normal material', '1: Slight irritation hazard', '2: Intense/temporary hazard (PPE req.)', '3: Serious short-exposure injury (SCBA)', '4: Lethal exposure even briefly'],
-      flam:   ['0: Will not burn', '1: Must be preheated (>93 Â°C)', '2: Moderate heating required (38â€“93 Â°C)', '3: Ignites at ambient temp (<23 Â°C)', '4: Flash gas at room temp'],
+      flam:   ['0: Will not burn', '1: Must be preheated (>93 °C)', '2: Moderate heating required (38â€“93 °C)', '3: Ignites at ambient temp (<23 °C)', '4: Flash gas at room temp'],
       instab: ['0: Normally stable', '1: Unstable if heated', '2: Violent chemical change possible', '3: Shock/heat may detonate', '4: Readily detonates at room temp']
     };
     const SPEC_CYCLE = ['â€”', 'OX', 'W', 'SA'];
@@ -1950,7 +1950,7 @@
         return `
           <div class="glass-card" style="padding:16px;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-              <span class="mono-tag" style="color:var(--accent-coral);">${w.id} Â· RCRA ${escapeHtml(w.rcra)}</span>
+              <span class="mono-tag" style="color:var(--accent-coral);">${w.id} · RCRA ${escapeHtml(w.rcra)}</span>
               <span class="badge ${w.status === 'MANIFESTED' ? 'badge-safe' : 'badge-warn'}">${w.status}</span>
             </div>
             <h4 style="font-size:1rem;margin-bottom:8px;">${escapeHtml(w.stream)}</h4>
@@ -2228,7 +2228,7 @@
       const confirmEl = qs('#contactConfirmBox');
       if (confirmEl) {
         confirmEl.style.display = 'block';
-        confirmEl.innerHTML = `<strong>Dispatch Confirmed Â· ${ticketId}</strong><p style="font-size:0.88rem;margin-top:4px;">Your ${escapeHtml(cat)} request has been routed to our on-call chemical safety specialist.</p>`;
+        confirmEl.innerHTML = `<strong>Dispatch Confirmed · ${ticketId}</strong><p style="font-size:0.88rem;margin-top:4px;">Your ${escapeHtml(cat)} request has been routed to our on-call chemical safety specialist.</p>`;
       }
       showToast(`Support ticket ${ticketId} dispatched.`);
       e.target.reset();
@@ -2291,7 +2291,7 @@
       const box = qs('#wksConfirmBox');
       if (box) {
         box.style.display = 'block';
-        box.innerHTML = `<strong>Confirmed Â· ${booking.id}</strong> â€” ${escapeHtml(booking.topic)} for ${booking.teamSize} lab personnel on <span class="font-mono">${booking.date}</span>.`;
+        box.innerHTML = `<strong>Confirmed · ${booking.id}</strong> â€” ${escapeHtml(booking.topic)} for ${booking.teamSize} lab personnel on <span class="font-mono">${booking.date}</span>.`;
       }
       e.target.reset();
     });
@@ -2379,7 +2379,7 @@
       const metaEl = qs('#dashUserMeta');
       const authStatusBadge = qs('#dashSessionBadge');
       if (nameEl) nameEl.textContent = user.name;
-      if (metaEl) metaEl.textContent = `${user.bay} Â· ${user.clearance} Â· ${user.email}`;
+      if (metaEl) metaEl.textContent = `${user.bay} · ${user.clearance} · ${user.email}`;
       if (authStatusBadge) authStatusBadge.textContent = session ? 'LIVE AUTHENTICATED SESSION' : 'DEMO PREVIEW MODE (SIGN IN VIA PORTAL)';
 
       // Populate Dispense Chemical Dropdown + Quick Dispense Select
@@ -2414,7 +2414,7 @@
             <article class="glass-card chem-card" data-cursor="SDS">
               <div class="chem-card-top">
                 <div>
-                  <span class="mono-tag" style="color:var(--ink-muted);">${c.zoneId} Â· CAS ${c.cas}</span>
+                  <span class="mono-tag" style="color:var(--ink-muted);">${c.zoneId} · CAS ${c.cas}</span>
                   <h3 style="font-size:1.05rem;margin-top:3px;">${escapeHtml(c.name)}</h3>
                 </div>
                 <span class="badge ${hazardBadgeClass(c.hazardClass)}">${c.hazardClass}</span>
@@ -2535,7 +2535,7 @@
       const metrics = Store.computeMetrics();
       const sess = Store.getSession();
       const adminNameEl = qs('#adminUserTitle');
-      if (adminNameEl) adminNameEl.textContent = sess && sess.role === 'admin' ? sess.name : 'Marcus Thorne Â· Chief Safety Officer';
+      if (adminNameEl) adminNameEl.textContent = sess && sess.role === 'admin' ? sess.name : 'Marcus Thorne · Chief Safety Officer';
 
       // Section 1: Telemetry KPIs
       const kpiMount = qs('#adminKpiGrid');
@@ -2558,7 +2558,7 @@
           const exp = Store.getExpiryStatus(c);
           return `
             <tr>
-              <td><strong style="color:var(--ink-primary);">${escapeHtml(c.name)}</strong><br><span class="font-mono" style="font-size:0.75rem;">CAS ${c.cas} Â· ${c.formula}</span></td>
+              <td><strong style="color:var(--ink-primary);">${escapeHtml(c.name)}</strong><br><span class="font-mono" style="font-size:0.75rem;">CAS ${c.cas} · ${c.formula}</span></td>
               <td><span class="badge ${hazardBadgeClass(c.hazardClass)}">${c.hazardClass}</span></td>
               <td class="font-mono"><strong>${c.quantity}</strong> / ${c.capacity} ${c.unit} <span style="color:var(--ink-muted);">(${pct}%)</span></td>
               <td class="font-mono">${c.zoneId}</td>
@@ -2588,8 +2588,8 @@
               </div>
               <h3 style="font-size:1.1rem;margin-bottom:8px;">${escapeHtml(z.name)}</h3>
               <div class="font-mono" style="font-size:0.84rem;color:var(--ink-secondary);display:flex;flex-direction:column;gap:4px;margin-bottom:14px;">
-                <span>Sensor Temp: <strong>${z.currentTemp} Â°C</strong> (Target ${z.targetTemp})</span>
-                <span>Humidity: <strong>${z.humidity}%</strong> Â· SKUs Stored: <strong>${skusInZone}</strong></span>
+                <span>Sensor Temp: <strong>${z.currentTemp} °C</strong> (Target ${z.targetTemp})</span>
+                <span>Humidity: <strong>${z.humidity}%</strong> · SKUs Stored: <strong>${skusInZone}</strong></span>
                 <span>Ventilation: ${escapeHtml(z.ventilation)}</span>
               </div>
               <button type="button" class="btn ${z.locked ? 'btn-primary' : 'btn-danger'} btn-sm" data-toggle-zone="${z.id}">
@@ -2612,7 +2612,7 @@
                 <span class="badge ${ins.status === 'VERIFIED' ? 'badge-safe' : 'badge-warn'}">${ins.status}</span>
               </div>
               <h4 style="font-size:1rem;margin-bottom:6px;">${escapeHtml(ins.framework)}</h4>
-              <p style="font-size:0.84rem;margin-bottom:12px;">Inspector: ${escapeHtml(ins.inspector)} Â· Score: <strong>${ins.score}%</strong></p>
+              <p style="font-size:0.84rem;margin-bottom:12px;">Inspector: ${escapeHtml(ins.inspector)} · Score: <strong>${ins.score}%</strong></p>
               <button type="button" class="btn btn-glass btn-sm" data-complete-insp="${ins.id}">Mark Audit Verified</button>
             </div>
           `).join('')}
@@ -2673,7 +2673,7 @@
     const modal = qs('#adminCrudModal');
     function openCrudModal(chem) {
       editingChemId = chem ? chem.id : null;
-      qs('#crudModalTitle').textContent = chem ? `Edit Compound Â· ${chem.id}` : 'Register New Chemical SKU';
+      qs('#crudModalTitle').textContent = chem ? `Edit Compound · ${chem.id}` : 'Register New Chemical SKU';
       qs('#crudName').value = chem ? chem.name : '';
       qs('#crudFormula').value = chem ? chem.formula : '';
       qs('#crudCas').value = chem ? chem.cas : '';
@@ -2812,7 +2812,7 @@
         <button type="button" class="glass-card" style="padding:16px;text-align:left;cursor:pointer;" data-open-sds="${c.id}">
           <span class="mono-tag" style="color:var(--accent-coral);">CAS ${c.cas}</span>
           <h4 style="margin-top:4px;font-size:1rem;">${escapeHtml(c.name)}</h4>
-          <span class="font-mono" style="font-size:0.78rem;color:var(--ink-muted);">${c.formula} Â· ${c.quantity} ${c.unit}</span>
+          <span class="font-mono" style="font-size:0.78rem;color:var(--ink-muted);">${c.formula} · ${c.quantity} ${c.unit}</span>
         </button>
       `).join('');
     }
