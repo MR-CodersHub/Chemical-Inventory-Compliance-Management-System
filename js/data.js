@@ -7,7 +7,7 @@
 
   const STORAGE_KEY = 'chemtrack_v1_state';
   const SESSION_KEY = 'chemtrack_v1_session';
-  const THEME_KEY = 'chemtrack_theme';
+  const THEME_KEY = 'chemtrack_lab_theme';
 
   function isoOffsetDays(days) {
     const d = new Date(Date.now() + days * 86400000);
@@ -1072,10 +1072,10 @@
   }
 
   // Initialize theme & atmosphere palette immediately on script parse when in browser DOM
-  const PALETTE_KEY = 'chemtrack_palette';
+  const PALETTE_KEY = 'chemtrack_lab_palette';
   const hasBrowserDOM = typeof document !== 'undefined';
-  const savedTheme = (hasBrowserDOM && typeof localStorage !== 'undefined' ? localStorage.getItem(THEME_KEY) : null) || 'light';
-  const savedPalette = (hasBrowserDOM && typeof localStorage !== 'undefined' ? localStorage.getItem(PALETTE_KEY) : null) || 'viridian';
+  const savedTheme = (hasBrowserDOM && typeof localStorage !== 'undefined' ? localStorage.getItem(THEME_KEY) : null) || 'dark';
+  const savedPalette = (hasBrowserDOM && typeof localStorage !== 'undefined' ? localStorage.getItem(PALETTE_KEY) : null) || 'cobalt';
   if (hasBrowserDOM && document.documentElement) {
     document.documentElement.setAttribute('data-theme', savedTheme);
     document.documentElement.setAttribute('data-palette', savedPalette);

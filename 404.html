@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>404 — Unstable Compound — ChemTrack</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230D9488'/%3E%3Cpath d='M24 14h16M27 14v12L14 48a4 4 0 0 0 3.5 6h29a4 4 0 0 0 3.5-6L37 26V14' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F4C81'/%3E%3Cpath d='M24 14h16M27 14v12L14 48a4 4 0 0 0 3.5 6h29a4 4 0 0 0 3.5-6L37 26V14' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400..600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400..500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/data.js"></script>
 </head>
@@ -16,49 +16,51 @@
 
   <main class="ct-main">
     <!-- SECTION 1: Interactive Bubbling Glass Beaker SVG Hero -->
-    <section class="ct-section" data-section="1">
+    <section class="ct-section ct-section-obsidian" data-section="1">
       <div class="ct-container">
-        <div class="glass-panel hero-split">
-          <div>
-            <div class="section-eyebrow"><span class="pulse-dot"></span> SECTION 01/06 · CONTAINMENT ANOMALY 404</div>
-            <h1>404 — <span class="serif-emphasis">Unstable</span> Compound</h1>
-            <p class="hero-lead">
-              The molecular route or reagent dossier you requested could not be synthesized at this endpoint. Click the glass beaker to agitate &amp; stabilize, or search below.
-            </p>
-            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:1.5rem;">
-              <a href="index.html" class="btn btn-primary" data-cursor="HOME">Return to Overview</a>
-              <a href="inventory.html" class="btn btn-glass" data-cursor="VAULT">Open Chemical Vault</a>
+        <div class="hero-cinema-stage" style="padding-top:0.5rem;">
+          <div class="hero-grid-open" style="align-items:center;">
+            <div>
+              <div class="section-eyebrow"><span class="pulse-dot"></span> CONTAINMENT ANOMALY 404</div>
+              <h1>404 — <span class="serif-emphasis">Unstable</span> Compound</h1>
+              <p class="hero-lead">
+                The molecular route or reagent dossier you requested could not be synthesized at this endpoint. Click the glass beaker to agitate &amp; stabilize, or search below.
+              </p>
+              <div class="hero-actions" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:1.6rem;">
+                <a href="index.html" class="btn btn-primary" data-cursor="HOME">Return to Overview</a>
+                <a href="inventory.html" class="btn btn-glass" data-cursor="VAULT">Open Chemical Vault</a>
+              </div>
             </div>
-          </div>
 
-          <div style="display:grid;place-items:center;">
-            <svg id="beaker404Svg" viewBox="0 0 240 250" width="240" height="250" style="cursor:pointer;" aria-label="Interactive bubbling glass beaker" data-cursor="SHAKE">
-              <defs>
-                <linearGradient id="guavaBeakerGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#2DD4BF"/>
-                  <stop offset="50%" stop-color="#2563EB"/>
-                  <stop offset="100%" stop-color="#7C3AED"/>
-                </linearGradient>
-                <clipPath id="flaskClip">
-                  <path d="M90 55 L90 95 L42 195 Q36 212 54 216 L186 216 Q204 212 198 195 L150 95 L150 55 Z"/>
-                </clipPath>
-              </defs>
-              <g clip-path="url(#flaskClip)">
-                <path d="M30 140 Q75 128 120 140 T210 140 L210 230 L30 230 Z" fill="url(#guavaBeakerGrad)" opacity="0.88">
-                  <animate attributeName="d" dur="3.6s" repeatCount="indefinite"
-                    values="M30 140 Q75 126 120 140 T210 140 L210 230 L30 230 Z;
-                            M30 142 Q75 154 120 140 T210 142 L210 230 L30 230 Z;
-                            M30 140 Q75 126 120 140 T210 140 L210 230 L30 230 Z" />
-                </path>
-                <circle class="beaker-bubble" cx="95" cy="190" r="6" fill="#5EEAD4" style="animation-delay:0s"/>
-                <circle class="beaker-bubble" cx="132" cy="198" r="4.5" fill="#F0F9FF" style="animation-delay:0.8s"/>
-                <circle class="beaker-bubble" cx="115" cy="182" r="7" fill="#38BDF8" style="animation-delay:1.5s"/>
-                <circle class="beaker-bubble" cx="148" cy="194" r="5" fill="#A78BFA" style="animation-delay:2.1s"/>
-              </g>
-              <path d="M84 48 L156 48 M90 52 L90 95 L42 195 Q36 212 54 216 L186 216 Q204 212 198 195 L150 95 L150 52" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="3.5" stroke-linecap="round"/>
-              <line x1="72" y1="165" x2="88" y2="165" stroke="currentColor" stroke-opacity="0.4" stroke-width="2"/>
-              <line x1="62" y1="185" x2="82" y2="185" stroke="currentColor" stroke-opacity="0.4" stroke-width="2"/>
-            </svg>
+            <div class="glass-panel beaker-3d-stage" style="display:grid;place-items:center;padding:2rem;">
+              <svg id="beaker404Svg" viewBox="0 0 240 250" width="240" height="250" style="cursor:pointer;" aria-label="Interactive bubbling glass beaker" data-cursor="SHAKE">
+                <defs>
+                  <linearGradient id="guavaBeakerGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#2DD4BF"/>
+                    <stop offset="50%" stop-color="#38BDF8"/>
+                    <stop offset="100%" stop-color="#E07A5F"/>
+                  </linearGradient>
+                  <clipPath id="flaskClip">
+                    <path d="M90 55 L90 95 L42 195 Q36 212 54 216 L186 216 Q204 212 198 195 L150 95 L150 55 Z"/>
+                  </clipPath>
+                </defs>
+                <g clip-path="url(#flaskClip)">
+                  <path d="M30 140 Q75 128 120 140 T210 140 L210 230 L30 230 Z" fill="url(#guavaBeakerGrad)" opacity="0.88">
+                    <animate attributeName="d" dur="3.6s" repeatCount="indefinite"
+                      values="M30 140 Q75 126 120 140 T210 140 L210 230 L30 230 Z;
+                              M30 142 Q75 154 120 140 T210 142 L210 230 L30 230 Z;
+                              M30 140 Q75 126 120 140 T210 140 L210 230 L30 230 Z" />
+                  </path>
+                  <circle class="beaker-bubble" cx="95" cy="190" r="6" fill="#2DD4BF" style="animation-delay:0s"/>
+                  <circle class="beaker-bubble" cx="132" cy="198" r="4.5" fill="#F8FAFC" style="animation-delay:0.8s"/>
+                  <circle class="beaker-bubble" cx="115" cy="182" r="7" fill="#38BDF8" style="animation-delay:1.5s"/>
+                  <circle class="beaker-bubble" cx="148" cy="194" r="5" fill="#E07A5F" style="animation-delay:2.1s"/>
+                </g>
+                <path d="M84 48 L156 48 M90 52 L90 95 L42 195 Q36 212 54 216 L186 216 Q204 212 198 195 L150 95 L150 52" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="3.5" stroke-linecap="round"/>
+                <line x1="72" y1="165" x2="88" y2="165" stroke="currentColor" stroke-opacity="0.45" stroke-width="2"/>
+                <line x1="62" y1="185" x2="82" y2="185" stroke="currentColor" stroke-opacity="0.45" stroke-width="2"/>
+              </svg>
+            </div>
           </div>
         </div>
       </div>
@@ -68,7 +70,7 @@
     <section class="ct-section" data-section="2">
       <div class="ct-container">
         <div class="glass-panel" style="padding:24px;">
-          <span class="mono-tag" style="color:var(--accent-coral);">SECTION 02/06 · ROUTE OR CAS RECOVERY</span>
+          <span class="mono-tag" style="color:var(--accent-coral);">ROUTE OR CAS RECOVERY</span>
           <form id="search404Form" class="hero-search-bar" style="margin-top:10px;">
             <input type="text" id="search404Input" placeholder="Enter route (inventory, compliance, admin) or CAS (67-64-1)...">
             <button type="submit" class="btn btn-primary">Locate Endpoint</button>
@@ -82,7 +84,7 @@
       <div class="ct-container">
         <div class="section-header">
           <div>
-            <div class="section-eyebrow"><span class="pulse-dot"></span> SECTION 03/06 · SUGGESTED MODULES</div>
+            <div class="section-eyebrow"><span class="pulse-dot"></span> SUGGESTED MODULES</div>
             <h2>Verified <span class="serif-emphasis">Lab Routes</span></h2>
           </div>
         </div>
@@ -108,7 +110,7 @@
       <div class="ct-container">
         <div class="section-header">
           <div>
-            <div class="section-eyebrow"><span class="pulse-dot"></span> SECTION 04/06 · RECENT SDS LOOKUPS</div>
+            <div class="section-eyebrow"><span class="pulse-dot"></span> RECENT SDS LOOKUPS</div>
             <h2>Quick <span class="serif-emphasis">Compound</span> Shortcuts</h2>
           </div>
         </div>
@@ -121,7 +123,7 @@
       <div class="ct-container">
         <div class="glass-panel cta-banner" style="margin-bottom:0;">
           <div>
-            <span class="mono-tag" style="color:var(--accent-hazard);">SECTION 05/06 · SPILL OR MISSING SDS?</span>
+            <span class="mono-tag" style="color:var(--accent-hazard);">SPILL OR MISSING SDS?</span>
             <h3 style="margin-top:6px;">Reach 24/7 Chemical Hygiene Response</h3>
             <p class="font-mono" style="margin-top:4px;font-size:0.86rem;">CHEMTREC Dispatch: +1-800-424-9300 · Internal EHS: +1-415-890-4410</p>
           </div>
@@ -139,7 +141,9 @@
   </main>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="js/three-molecule.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

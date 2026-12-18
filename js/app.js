@@ -1,5 +1,5 @@
-/**
- * ChemTrack — Shared UI, Motion, Liquid Wave Transitions, Theme Switcher,
+﻿/**
+ * ChemTrack â€” Shared UI, Motion, Liquid Wave Transitions, Theme Switcher,
  * Magnetic Pill Cursor, 16-Section SDS Drawer & 10-Page Interactive Controllers.
  */
 (function (global) {
@@ -12,6 +12,7 @@
   const Store = global.ChemStore;
   let lenisInstance = null;
   let activeMoleculeCtrl = null;
+  let ambientFieldCtrl = null;
 
   /* ------------------------------------------------------------------------
      Utility Helpers
@@ -36,11 +37,11 @@
 
   function hazardColors(hazard) {
     switch (hazard) {
-      case 'Corrosive': return { c1: '#FB7185', c2: '#E11D48' };
-      case 'Toxic': return { c1: '#A78BFA', c2: '#7C3AED' };
-      case 'Oxidizer': return { c1: '#FBBF24', c2: '#D97706' };
-      case 'Low Hazard': return { c1: '#34D399', c2: '#059669' };
-      default: return { c1: '#2DD4BF', c2: '#2563EB' }; // Flammable / Viridian-Sapphire
+      case 'Corrosive': return { c1: '#E11D48', c2: '#9F1239' };
+      case 'Toxic': return { c1: '#B4533C', c2: '#7C2D12' };
+      case 'Oxidizer': return { c1: '#D97706', c2: '#B45309' };
+      case 'Low Hazard': return { c1: '#0F766E', c2: '#115E59' };
+      default: return { c1: '#0F4C81', c2: '#1E3A8A' }; // Flammable / Analytical Cobalt
     }
   }
 
@@ -54,10 +55,10 @@
     }
     const toast = document.createElement('div');
     toast.className = 'ct-toast';
-    const dotColor = type === 'error' ? '#E11D48' : type === 'warn' ? '#F59E0B' : '#059669';
+    const dotColor = type === 'error' ? '#BE123C' : type === 'warn' ? '#D97706' : '#0F766E';
     toast.innerHTML = `
-      <span style="width:10px;height:10px;border-radius:50%;background:${dotColor};flex-shrink:0;box-shadow:0 0 10px ${dotColor};"></span>
-      <span style="flex:1;line-height:1.35;">${escapeHtml(message)}</span>
+      <span style="width:8px;height:8px;border-radius:50%;background:${dotColor};flex-shrink:0;"></span>
+      <span style="flex:1;line-height:1.38;">${escapeHtml(message)}</span>
     `;
     stack.appendChild(toast);
     setTimeout(() => {
@@ -134,8 +135,8 @@
     return `
       <div class="ghs-diamond">
         <svg viewBox="0 0 52 52" width="54" height="54" aria-label="${code} ${item.label}">
-          <polygon points="26,3 49,26 26,49 3,26" fill="#FFFFFF" stroke="#E11D48" stroke-width="3.2" />
-          <g style="color:#091726">${item.path}</g>
+          <polygon points="26,3 49,26 26,49 3,26" fill="#FFFFFF" stroke="#BE123C" stroke-width="3.2" />
+          <g style="color:#0F172A">${item.path}</g>
         </svg>
       </div>
     `;
@@ -163,7 +164,7 @@
             </div>
             <div style="display:flex;gap:8px;align-items:center;">
               <button class="btn btn-glass btn-sm no-print" id="sdsPrintBtn" type="button">Print 16-Sec SDS</button>
-              <button class="btn btn-glass btn-sm no-print" id="sdsCloseBtn" type="button" aria-label="Close SDS Drawer">✕ Close</button>
+              <button class="btn btn-glass btn-sm no-print" id="sdsCloseBtn" type="button" aria-label="Close SDS Drawer">âœ• Close</button>
             </div>
           </div>
           <div class="sds-drawer-body" id="sdsDrawerBody"></div>
@@ -181,7 +182,7 @@
       });
     }
 
-    qs('#sdsDrawerCas', backdrop).textContent = `CAS ${chem.cas} · ${chem.formula} · ${chem.batch}`;
+    qs('#sdsDrawerCas', backdrop).textContent = `CAS ${chem.cas} Â· ${chem.formula} Â· ${chem.batch}`;
     qs('#sdsDrawerTitle', backdrop).textContent = chem.name;
 
     const exp = Store.getExpiryStatus(chem);
@@ -196,7 +197,7 @@
             <span class="badge badge-info">${chem.zoneId}</span>
           </div>
           <div class="font-mono" style="font-size:0.84rem;color:var(--ink-secondary);">
-            Stock: <strong>${chem.quantity} / ${chem.capacity} ${chem.unit}</strong> (${pct}%) · Temp: ${chem.storageTemp}
+            Stock: <strong>${chem.quantity} / ${chem.capacity} ${chem.unit}</strong> (${pct}%) Â· Temp: ${chem.storageTemp}
           </div>
         </div>
         <div class="ghs-diamond-row">
@@ -206,7 +207,7 @@
 
       ${chem.sds.map(sec => `
         <div class="sds-section-box">
-          <h4>Section ${String(sec.num).padStart(2, '0')} — ${escapeHtml(sec.title)}</h4>
+          <h4>Section ${String(sec.num).padStart(2, '0')} â€” ${escapeHtml(sec.title)}</h4>
           <p style="font-size:0.88rem;line-height:1.55;">${escapeHtml(sec.body)}</p>
         </div>
       `).join('')}
@@ -228,22 +229,21 @@
   function syncThemeControls(nextTheme, nextPalette) {
     const label = qs('.theme-toggle-text');
     const knob = qs('#ctThemeKnob');
-    if (label) label.textContent = nextTheme === 'dark' ? 'Dark Mode' : 'Light Mode';
+    if (label) label.textContent = nextTheme === 'dark' ? 'Dark' : 'Light';
     if (knob) {
       knob.innerHTML = nextTheme === 'dark'
-        ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>'
-        : '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>';
+        ? '<svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>'
+        : '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>';
     }
-    qsa('[data-dock-theme]').forEach(b => b.classList.toggle('is-active', b.dataset.dockTheme === nextTheme));
-    const activePal = nextPalette || document.documentElement.getAttribute('data-palette') || 'viridian';
+    const activePal = nextPalette || document.documentElement.getAttribute('data-palette') || 'cobalt';
     qsa('[data-palette-pick]').forEach(b => b.classList.toggle('is-active', b.dataset.palettePick === activePal));
   }
 
   function applyPalette(nextPalette) {
-    const pal = nextPalette || 'viridian';
+    const pal = nextPalette || 'cobalt';
     document.documentElement.setAttribute('data-palette', pal);
-    localStorage.setItem(Store.PALETTE_KEY || 'chemtrack_palette', pal);
-    syncThemeControls(document.documentElement.getAttribute('data-theme') || 'light', pal);
+    localStorage.setItem(Store.PALETTE_KEY || 'chemtrack_lab_palette', pal);
+    syncThemeControls(document.documentElement.getAttribute('data-theme') || 'dark', pal);
     if (activeMoleculeCtrl && typeof activeMoleculeCtrl.updateTheme === 'function') {
       activeMoleculeCtrl.updateTheme();
     }
@@ -280,7 +280,7 @@
             ]
           },
           {
-            duration: 580,
+            duration: 640,
             easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
             pseudoElement: '::view-transition-new(root)'
           }
@@ -295,134 +295,89 @@
         wave.className = 'theme-wave-overlay';
         document.body.appendChild(wave);
       }
-      wave.style.background = nextTheme === 'dark' ? '#050B14' : '#F4FAF9';
+      wave.style.background = nextTheme === 'dark' ? '#050811' : '#ECF1F7';
       wave.style.opacity = '1';
       wave.style.clipPath = `circle(0px at ${x}px ${y}px)`;
-      wave.style.transition = 'clip-path 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease 0.45s';
+      wave.style.transition = 'clip-path 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease 0.48s';
       requestAnimationFrame(() => {
         wave.style.clipPath = `circle(${endRadius}px at ${x}px ${y}px)`;
         setTimeout(() => {
           updateDOM();
           wave.style.opacity = '0';
-        }, 320);
+        }, 340);
       });
     }
   }
 
-  /* ------------------------------------------------------------------------
-     Liquid SVG Wave Page Transition Curtain
-     ------------------------------------------------------------------------ */
-  function mountCurtainAndTransitions() {
-    let curtain = qs('#pageCurtain');
-    if (!curtain) {
-      curtain = document.createElement('div');
-      curtain.id = 'pageCurtain';
-      curtain.className = 'page-curtain';
-      curtain.setAttribute('aria-hidden', 'true');
-      curtain.innerHTML = `
-        <div class="page-curtain-bg"></div>
-        <svg class="page-curtain-wave bottom" viewBox="0 0 1440 120" preserveAspectRatio="none">
-          <path fill="#1D4ED8" d="M0,40 C240,120 480,-20 720,55 C960,125 1200,10 1440,55 L1440,0 L0,0 Z"></path>
-        </svg>
-        <div class="page-curtain-brand">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="#FFF" stroke-width="2"/><circle cx="5" cy="6" r="2" fill="#FFF"/><circle cx="19" cy="6" r="2" fill="#FFF"/><circle cx="12" cy="20" r="2" fill="#FFF"/><path d="M6.5 7.5L9.5 10M17.5 7.5L14.5 10M12 16v2" stroke="#FFF" stroke-width="1.6"/></svg>
-          <span>ChemTrack · Orbital Sync</span>
-        </div>
-      `;
-      document.body.appendChild(curtain);
+  function safeSessionGet(key) {
+    try {
+      return typeof sessionStorage !== 'undefined' ? sessionStorage.getItem(key) : null;
+    } catch (_) {
+      return null;
     }
-
-    // Intercept internal HTML navigation links cleanly
-    document.addEventListener('click', (e) => {
-      const link = e.target.closest('a[href]');
-      if (!link) return;
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || link.target === '_blank' || link.hasAttribute('download')) return;
-      const href = link.getAttribute('href');
-      if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('http')) return;
-      if (href === global.location.pathname.split('/').pop()) return;
-
-      e.preventDefault();
-      if (global.gsap) {
-        curtain.classList.add('show-brand');
-        global.gsap.fromTo(curtain,
-          { yPercent: 105 },
-          {
-            yPercent: 0,
-            duration: 0.44,
-            ease: 'power3.inOut',
-            onComplete: () => { global.location.href = href; }
-          }
-        );
-      } else {
-        curtain.style.transition = 'transform 0.38s cubic-bezier(0.22,1,0.36,1)';
-        curtain.style.transform = 'translateY(0%)';
-        setTimeout(() => { global.location.href = href; }, 380);
-      }
-    });
   }
+
+  function safeSessionSet(key, val) {
+    try {
+      if (typeof sessionStorage !== 'undefined') sessionStorage.setItem(key, val);
+    } catch (_) {}
+  }
+
+  function safeSessionRemove(key) {
+    try {
+      if (typeof sessionStorage !== 'undefined') sessionStorage.removeItem(key);
+    } catch (_) {}
+  }
+
+  /* ------------------------------------------------------------------------
+  /* ------------------------------------------------------------------------
+     Page navigation (instant, no center preloader/curtain delay)
+     ------------------------------------------------------------------------ */
+  let hasIncomingCurtainTransition = false;
+
+  function mountCurtainAndTransitions() {
+    const curtain = qs('#pageCurtain');
+    if (curtain) {
+      curtain.classList.remove('show-brand');
+      curtain.style.display = 'none';
+    }
+    try { safeSessionRemove('chemtrack_nav_transition'); } catch (_) {}
+  }
+
 
   /* ------------------------------------------------------------------------
      Shared Navigation Header, Mobile Drawer & Footer Builders
      ------------------------------------------------------------------------ */
   function mountSharedChrome() {
-    // Unified Back-to-Front Animated Background Stage (z-index: 0 behind z-index: 2 .ct-main)
+    // Razor-thin top scroll progress rail
+    if (!qs('#ctScrollProgress')) {
+      const bar = document.createElement('div');
+      bar.id = 'ctScrollProgress';
+      bar.className = 'ct-scroll-progress';
+      bar.setAttribute('aria-hidden', 'true');
+      document.body.prepend(bar);
+    }
+
+    // Unified Multi-Strata Architectural Background Stage
     if (!qs('#ctBgStage')) {
       const stage = document.createElement('div');
       stage.id = 'ctBgStage';
       stage.className = 'ct-bg-stage';
       stage.setAttribute('aria-hidden', 'true');
       stage.innerHTML = `
-        <div class="aurora-backdrop">
-          <div class="aurora-blob aurora-blob-1"></div>
-          <div class="aurora-blob aurora-blob-2"></div>
-          <div class="aurora-blob aurora-blob-3"></div>
-          <div class="aurora-blob aurora-blob-4"></div>
+        <div class="aurora-backdrop"></div>
+        <div class="aurora-orbs">
+          <span class="aurora-orb aurora-orb-1"></span>
+          <span class="aurora-orb aurora-orb-2"></span>
+          <span class="aurora-orb aurora-orb-3"></span>
         </div>
-        <div class="orbital-sweep-bg"></div>
         <div class="blueprint-grid"></div>
         <div class="hex-lattice"></div>
-        <div class="bg-perspective-grid"></div>
-        <div class="orbital-bg-designs">
-          <svg class="bg-gyro-center" viewBox="0 0 600 600" fill="none">
-            <circle cx="300" cy="300" r="280" stroke="currentColor" stroke-width="1.2" stroke-dasharray="14 10"/>
-            <circle cx="300" cy="300" r="220" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.65"/>
-            <circle cx="300" cy="300" r="155" stroke="currentColor" stroke-width="1.1" stroke-dasharray="6 8"/>
-            <ellipse cx="300" cy="300" rx="275" ry="96" transform="rotate(28 300 300)" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.7"/>
-            <ellipse cx="300" cy="300" rx="275" ry="96" transform="rotate(-32 300 300)" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.7"/>
-            <ellipse cx="300" cy="300" rx="275" ry="96" transform="rotate(88 300 300)" stroke="currentColor" stroke-width="1.1" stroke-dasharray="8 8" stroke-opacity="0.55"/>
-            <circle cx="300" cy="20" r="5" fill="currentColor"/>
-            <circle cx="545" cy="415" r="5" fill="currentColor"/>
-            <circle cx="62" cy="195" r="4.5" fill="currentColor"/>
-          </svg>
-          <svg class="bg-astrolabe bg-astrolabe-tr" viewBox="0 0 400 400" fill="none">
-            <circle cx="200" cy="200" r="186" stroke="currentColor" stroke-width="1.3" stroke-dasharray="10 8"/>
-            <circle cx="200" cy="200" r="146" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.75"/>
-            <circle cx="200" cy="200" r="102" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 6"/>
-            <polygon points="200,34 344,117 344,283 200,366 56,283 56,117" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.6"/>
-            <circle cx="200" cy="14" r="5" fill="currentColor"/>
-            <circle cx="346" cy="200" r="4" fill="currentColor"/>
-          </svg>
-          <svg class="bg-astrolabe bg-astrolabe-bl" viewBox="0 0 400 400" fill="none">
-            <circle cx="200" cy="200" r="182" stroke="currentColor" stroke-width="1.3" stroke-dasharray="14 6 3 6"/>
-            <circle cx="200" cy="200" r="130" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.7"/>
-            <circle cx="200" cy="200" r="78" stroke="currentColor" stroke-width="1.1" stroke-dasharray="3 5"/>
-            <polygon points="200,52 328,126 328,274 200,348 72,274 72,126" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.5"/>
-            <circle cx="200" cy="52" r="4.5" fill="currentColor"/>
-          </svg>
+        <div class="orbital-depth-rings">
+          <span class="depth-ring depth-ring-a"></span>
+          <span class="depth-ring depth-ring-b"></span>
         </div>
-        <div class="bg-wave-horizon">
-          <svg viewBox="0 0 1440 200" preserveAspectRatio="none" style="width:100%;height:100%;display:block;">
-            <defs>
-              <linearGradient id="bgWaveGrad1" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="var(--accent-coral)" stop-opacity="0.42"/>
-                <stop offset="50%" stop-color="var(--accent-vermilion)" stop-opacity="0.34"/>
-                <stop offset="100%" stop-color="var(--accent-info)" stop-opacity="0.42"/>
-              </linearGradient>
-            </defs>
-            <path class="bg-wave-path-1" fill="url(#bgWaveGrad1)" d="M-80,105 C220,20 480,175 760,92 C1040,12 1280,155 1520,82 L1520,210 L-80,210 Z"/>
-            <path class="bg-wave-path-2" fill="url(#bgWaveGrad1)" opacity="0.7" d="M-80,136 C260,185 520,52 800,128 C1080,192 1300,66 1520,120 L1520,210 L-80,210 Z"/>
-          </svg>
-        </div>
+        <div class="ambient-spotlight"></div>
         <canvas id="ambientConstellationCanvas" class="ambient-constellation-canvas"></canvas>
         <div class="grain-overlay"></div>
       `;
@@ -432,8 +387,8 @@
 
     const currentPage = document.body.dataset.page || 'home';
     const session = Store.getSession();
-    const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
-    const currentPal = document.documentElement.getAttribute('data-palette') || 'viridian';
+    const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+    const currentPal = document.documentElement.getAttribute('data-palette') || 'cobalt';
 
     const navItems = [
       { key: 'home', href: 'index.html', label: 'Overview' },
@@ -450,38 +405,45 @@
       headerTarget.className = 'ct-header';
       headerTarget.innerHTML = `
         <nav class="ct-nav-shell" aria-label="Primary Navigation">
-          <a href="index.html" class="ct-brand" data-cursor="HOME">
+          <a href="index.html" class="ct-brand">
             <span class="ct-brand-mark">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M9 3h6M10 3v5l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/>
                 <path d="M6.5 15h11"/>
               </svg>
             </span>
             <span>
               ChemTrack
-              <span class="ct-brand-sub">ORBITAL LAB HUD</span>
+              <span class="ct-brand-sub">REAGENT TELEMETRY</span>
             </span>
           </a>
 
           <ul class="ct-nav-links">
             ${navItems.map(item => `
               <li>
-                <a href="${item.href}" class="ct-nav-link ${currentPage === item.key ? 'is-active' : ''}" data-cursor="OPEN">${item.label}</a>
+                <a href="${item.href}" class="ct-nav-link ${currentPage === item.key ? 'is-active' : ''}">${item.label}</a>
               </li>
             `).join('')}
           </ul>
 
           <div class="ct-nav-actions">
-            <button type="button" class="theme-toggle-btn" id="ctThemeToggle" aria-label="Toggle Light or Dark theme" data-cursor="THEME">
-              <span class="theme-switch-track">
-                <span class="theme-switch-knob" id="ctThemeKnob"></span>
-              </span>
-              <span class="theme-toggle-text">${currentTheme === 'dark' ? 'Dark Mode' : 'Light Mode'}</span>
-            </button>
+            <div class="theme-cluster" role="group" aria-label="Theme and lab palette">
+              <button type="button" class="theme-toggle-btn" id="ctThemeToggle" aria-label="Toggle Light or Dark theme">
+                <span class="theme-switch-track">
+                  <span class="theme-switch-knob" id="ctThemeKnob"></span>
+                </span>
+                <span class="theme-toggle-text">${currentTheme === 'dark' ? 'Dark' : 'Light'}</span>
+              </button>
+              <div class="palette-swatches">
+                <button type="button" class="palette-swatch-btn" data-palette-pick="cobalt" data-palette-label="Analytical Cobalt" title="Analytical Cobalt" style="background:linear-gradient(135deg,#0F4C81,#B4533C);"></button>
+                <button type="button" class="palette-swatch-btn" data-palette-pick="viridian" data-palette-label="Botanical Viridian" title="Botanical Viridian" style="background:linear-gradient(135deg,#0F6B5B,#1E40AF);"></button>
+                <button type="button" class="palette-swatch-btn" data-palette-pick="graphite" data-palette-label="Graphite & Amber" title="Graphite & Amber" style="background:linear-gradient(135deg,#1E293B,#B45309);"></button>
+              </div>
+            </div>
             <div class="profile-menu" id="ctProfileMenu">
-              <button type="button" class="profile-btn" id="ctProfileBtn" aria-haspopup="true" aria-expanded="false" aria-label="Open profile menu" data-cursor="PROFILE">
+              <button type="button" class="profile-btn" id="ctProfileBtn" aria-haspopup="true" aria-expanded="false" aria-label="Open profile menu">
                 <span class="profile-avatar" aria-hidden="true">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="12" cy="8" r="4"/>
                     <path d="M4 21a8 8 0 0 1 16 0"/>
                   </svg>
@@ -492,7 +454,7 @@
                 </svg>
               </button>
               <div class="profile-dropdown" id="ctProfileDropdown" role="menu">
-                <a href="login.html" class="profile-menu-item" role="menuitem" data-cursor="LOGIN">
+                <a href="login.html" class="profile-menu-item" role="menuitem">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
                     <path d="M10 17l5-5-5-5"/>
@@ -500,7 +462,7 @@
                   </svg>
                   <span>Login</span>
                 </a>
-                <a href="dashboard.html" class="profile-menu-item" role="menuitem" data-cursor="DASH">
+                <a href="dashboard.html" class="profile-menu-item" role="menuitem">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <rect x="3" y="3" width="7" height="9" rx="1.5"/>
                     <rect x="14" y="3" width="7" height="5" rx="1.5"/>
@@ -509,7 +471,7 @@
                   </svg>
                   <span>User Dashboard</span>
                 </a>
-                <a href="admin.html" class="profile-menu-item" role="menuitem" data-cursor="ADMIN">
+                <a href="admin.html" class="profile-menu-item" role="menuitem">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6l7-3z"/>
                     <path d="M9 12l2 2 4-4"/>
@@ -525,38 +487,12 @@
         </nav>
       `;
 
-      // Floating Theme & Palette Dock (Always accessible across all 10 pages)
-      let dock = qs('#ctFloatingThemeDock');
-      if (!dock) {
-        dock = document.createElement('div');
-        dock.id = 'ctFloatingThemeDock';
-        dock.className = 'floating-theme-dock no-print';
-        dock.setAttribute('role', 'region');
-        dock.setAttribute('aria-label', 'Theme & Color Atmosphere Switcher');
-        dock.innerHTML = `
-          <button type="button" class="dock-mode-btn" data-dock-theme="light">
-            <span>☀</span><span class="dock-mode-label">Light</span>
-          </button>
-          <button type="button" class="dock-mode-btn" data-dock-theme="dark">
-            <span>🌙</span><span class="dock-mode-label">Dark</span>
-          </button>
-          <span class="dock-sep"></span>
-          <button type="button" class="palette-swatch-btn" data-palette-pick="viridian" data-palette-label="Viridian Teal × Sapphire" style="background:linear-gradient(135deg,#0D9488,#2563EB);"></button>
-          <button type="button" class="palette-swatch-btn" data-palette-pick="prism" data-palette-label="Indigo Prism × Magenta" style="background:linear-gradient(135deg,#6366F1,#EC4899);"></button>
-          <button type="button" class="palette-swatch-btn" data-palette-pick="solar" data-palette-label="Emerald × Amber Rose" style="background:linear-gradient(135deg,#059669,#F59E0B);"></button>
-        `;
-        document.body.appendChild(dock);
-
-        qsa('[data-dock-theme]', dock).forEach((btn) => {
-          btn.addEventListener('click', (e) => applyTheme(btn.dataset.dockTheme, e));
+      qsa('[data-palette-pick]', headerTarget).forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyPalette(btn.dataset.palettePick);
+          showToast(`Lab theme updated: ${btn.dataset.paletteLabel}.`);
         });
-        qsa('[data-palette-pick]', dock).forEach((btn) => {
-          btn.addEventListener('click', () => {
-            applyPalette(btn.dataset.palettePick);
-            showToast(`Palette switched to ${btn.dataset.paletteLabel}.`);
-          });
-        });
-      }
+      });
       syncThemeControls(currentTheme, currentPal);
 
       // Mobile drawer
@@ -569,52 +505,70 @@
           <div class="ct-mobile-panel">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
               <strong style="font-size:1.1rem;">ChemTrack Navigation</strong>
-              <button type="button" class="btn btn-glass btn-sm" id="ctDrawerClose">✕</button>
+              <button type="button" class="btn btn-glass btn-sm" id="ctDrawerClose">âœ•</button>
             </div>
             ${navItems.map(item => `
               <a href="${item.href}" class="ct-nav-link ${currentPage === item.key ? 'is-active' : ''}" style="padding:12px 16px;">${item.label}</a>
             `).join('')}
             <hr style="border:none;border-top:1px solid var(--glass-border);margin:8px 0;">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 4px;">
+              <span class="mono-tag" style="color:var(--ink-muted);">Palette</span>
+              <div style="display:flex;gap:8px;">
+                <button type="button" class="palette-swatch-btn" data-palette-pick="cobalt" title="Analytical Cobalt" style="background:linear-gradient(135deg,#0F4C81,#B4533C);"></button>
+                <button type="button" class="palette-swatch-btn" data-palette-pick="viridian" title="Botanical Viridian" style="background:linear-gradient(135deg,#0F6B5B,#1E40AF);"></button>
+                <button type="button" class="palette-swatch-btn" data-palette-pick="graphite" title="Graphite & Amber" style="background:linear-gradient(135deg,#1E293B,#B45309);"></button>
+              </div>
+            </div>
             <a href="login.html" class="btn btn-primary" style="width:100%;">Unified Auth Portal</a>
             <a href="maintenance.html" class="btn btn-glass btn-sm" style="width:100%;">System Calibration Status</a>
-            <a href="404.html" class="btn btn-glass btn-sm" style="width:100%;">404 Lab Labware Demo</a>
+            <a href="404.html" class="btn btn-glass btn-sm" style="width:100%;">404 Page</a>
           </div>
         `;
         document.body.appendChild(drawer);
+        qsa('[data-palette-pick]', drawer).forEach((btn) => {
+          btn.addEventListener('click', () => {
+            applyPalette(btn.dataset.palettePick);
+          });
+        });
       }
 
-      qs('#ctThemeToggle', headerTarget).addEventListener('click', (e) => {
-        const cur = document.documentElement.getAttribute('data-theme') || 'light';
-        applyTheme(cur === 'dark' ? 'light' : 'dark', e);
-      });
+      const themeToggleBtn = qs('#ctThemeToggle', headerTarget);
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', (e) => {
+          const cur = document.documentElement.getAttribute('data-theme') || 'light';
+          applyTheme(cur === 'dark' ? 'light' : 'dark', e);
+        });
+      }
 
-      // Profile dropdown (Login · User Dashboard · Admin Dashboard)
+      // Profile dropdown (Login Â· User Dashboard Â· Admin Dashboard)
       const profileMenu = qs('#ctProfileMenu', headerTarget);
       const profileBtn = qs('#ctProfileBtn', headerTarget);
       const profileDropdown = qs('#ctProfileDropdown', headerTarget);
-      const setProfileOpen = (open) => {
-        profileMenu.classList.toggle('is-open', open);
-        profileBtn.setAttribute('aria-expanded', String(open));
-      };
-      profileBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        setProfileOpen(!profileMenu.classList.contains('is-open'));
-      });
-      profileDropdown.addEventListener('click', (e) => {
-        if (e.target.closest('.profile-menu-item')) setProfileOpen(false);
-      });
-      document.addEventListener('click', (e) => {
-        if (profileMenu.classList.contains('is-open') && !profileMenu.contains(e.target)) setProfileOpen(false);
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') setProfileOpen(false);
-      });
+      if (profileMenu && profileBtn && profileDropdown) {
+        const setProfileOpen = (open) => {
+          profileMenu.classList.toggle('is-open', open);
+          profileBtn.setAttribute('aria-expanded', String(open));
+        };
+        profileBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setProfileOpen(!profileMenu.classList.contains('is-open'));
+        });
+        profileDropdown.addEventListener('click', (e) => {
+          if (e.target.closest('.profile-menu-item')) setProfileOpen(false);
+        });
+        document.addEventListener('click', (e) => {
+          if (profileMenu.classList.contains('is-open') && !profileMenu.contains(e.target)) setProfileOpen(false);
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') setProfileOpen(false);
+        });
+      }
 
       const burger = qs('#ctBurgerBtn', headerTarget);
       const closeBtn = qs('#ctDrawerClose', drawer);
-      burger.addEventListener('click', () => drawer.classList.add('is-open'));
-      closeBtn.addEventListener('click', () => drawer.classList.remove('is-open'));
-      drawer.addEventListener('click', (e) => {
+      if (burger) burger.addEventListener('click', () => drawer.classList.add('is-open'));
+      if (closeBtn) closeBtn.addEventListener('click', () => drawer.classList.remove('is-open'));
+      if (drawer) drawer.addEventListener('click', (e) => {
         if (e.target === drawer) drawer.classList.remove('is-open');
       });
     }
@@ -626,7 +580,7 @@
         mount.innerHTML = `
           <footer class="ct-footer">
             <div class="ct-footer-bottom" style="margin-top:0;padding-top:0;border-top:none;">
-              <span>ChemTrack Molecular Compliance Engine · Orbital Biolume HUD v4.5</span>
+              <span>ChemTrack Â· Chemical Inventory &amp; Compliance System</span>
               <div style="display:flex;gap:14px;flex-wrap:wrap;">
                 <a href="index.html">Home</a>
                 <a href="inventory.html">SDS Vault</a>
@@ -654,7 +608,7 @@
               <div>
                 <span class="mono-tag" style="color:var(--accent-coral);">Core Modules</span>
                 <ul class="ct-footer-links">
-                  <li><a href="index.html">Orbital Overview</a></li>
+                  <li><a href="index.html">Overview</a></li>
                   <li><a href="about.html">Safety Architecture</a></li>
                   <li><a href="inventory.html">Chemical Inventory &amp; SDS</a></li>
                   <li><a href="compliance.html">Compliance &amp; Reports</a></li>
@@ -673,15 +627,15 @@
                 <span class="mono-tag" style="color:var(--accent-coral);">Diagnostics</span>
                 <ul class="ct-footer-links">
                   <li><a href="maintenance.html">Containment Calibration</a></li>
-                  <li><a href="404.html">Unstable Compound (404)</a></li>
+                  <li><a href="404.html">Error 404 Page</a></li>
                   <li><a href="compliance.html#audit-log">Audit CSV Export</a></li>
                   <li><span class="font-mono" style="font-size:0.78rem;">CHEMTREC: +1-800-424-9300</span></li>
                 </ul>
               </div>
             </div>
             <div class="ct-footer-bottom">
-              <span>© 2026 ChemTrack Systems · OSHA HazCom 2012 · EU REACH · ISO 45001</span>
-              <span>LIVE LOCALSTORAGE SYNC · ALABASTER QUARTZ &amp; ABYSSAL BIOLUME</span>
+              <span>Â© 2026 ChemTrack Systems Â· OSHA HazCom 2012 Â· EU REACH Â· ISO 45001</span>
+              <span>PORCELAIN PYREX Â· CARBON REACTOR Â· CLIENT LEDGER SYNC</span>
             </div>
           </footer>
         `;
@@ -690,125 +644,137 @@
   }
 
   /* ------------------------------------------------------------------------
-     Custom Magnetic Pill Cursor & 3D Card Tilt + Specular Sheen
+     Precision Instrument Micro-Tilt, Specular Sheen & Magnetic Controls
      ------------------------------------------------------------------------ */
   function initCursorAndTilt() {
-    if (!global.matchMedia('(pointer: fine)').matches) return;
+    if (!global.matchMedia || !global.matchMedia('(pointer: fine)').matches) return;
+    if (global.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    let cursor = qs('#ctCursor');
-    if (!cursor) {
-      cursor = document.createElement('div');
-      cursor.id = 'ctCursor';
-      cursor.className = 'ct-cursor';
-      cursor.innerHTML = `<div class="ct-cursor-pill"><span class="ct-cursor-label"></span></div>`;
-      document.body.appendChild(cursor);
-    }
-
-    const labelEl = qs('.ct-cursor-label', cursor);
-    let mx = -100, my = -100, cx = -100, cy = -100;
+    let activeTiltEl = null;
     let activeMagEl = null;
 
     document.addEventListener('pointermove', (e) => {
-      mx = e.clientX;
-      my = e.clientY;
-      cursor.classList.add('is-visible');
+      if (!e.target || typeof e.target.closest !== 'function') return;
 
-      const mag = e.target.closest('[data-cursor], .btn, .ct-nav-link, .mol-switch-pill');
-      if (mag) {
-        activeMagEl = mag;
-        const txt = mag.getAttribute('data-cursor') || '';
-        cursor.classList.add('is-magnetic');
-        if (txt) {
-          cursor.classList.add('has-label');
-          labelEl.textContent = txt;
-        } else {
-          cursor.classList.remove('has-label');
+      const card = e.target.closest('.glass-card, .hero-canvas-frame, .editorial-photo-frame, .sector-photo-card, .orbital-radar-wrap, .nfpa-stage, .audit-3d-stage, .beaker-3d-stage');
+      if (activeTiltEl && activeTiltEl !== card) {
+        activeTiltEl.style.setProperty('--tilt-rx', '0deg');
+        activeTiltEl.style.setProperty('--tilt-ry', '0deg');
+        activeTiltEl.style.setProperty('--card-px', '0px');
+        activeTiltEl.style.setProperty('--card-py', '0px');
+        activeTiltEl.style.setProperty('--hero-bg-x', '0px');
+        activeTiltEl.style.setProperty('--hero-bg-y', '0px');
+        activeTiltEl.style.setProperty('--hud-dx', '0px');
+        activeTiltEl.style.setProperty('--hud-dy', '0px');
+      }
+      activeTiltEl = card || null;
+
+      if (card) {
+        const rect = card.getBoundingClientRect();
+        const lx = e.clientX - rect.left;
+        const ly = e.clientY - rect.top;
+        card.style.setProperty('--mx', `${lx}px`);
+        card.style.setProperty('--my', `${ly}px`);
+
+        if (rect.width > 0 && rect.height > 0) {
+          const nx = (lx / rect.width) - 0.5;
+          const ny = (ly / rect.height) - 0.5;
+          const isStage = card.classList && (
+            card.classList.contains('hero-canvas-frame') ||
+            card.classList.contains('orbital-radar-wrap') ||
+            card.classList.contains('nfpa-stage') ||
+            card.classList.contains('audit-3d-stage') ||
+            card.classList.contains('beaker-3d-stage')
+          );
+          const tiltAmp = isStage ? 11.5 : 7.2;
+          const rx = (-ny * tiltAmp).toFixed(2);
+          const ry = (nx * tiltAmp).toFixed(2);
+          card.style.setProperty('--tilt-rx', `${rx}deg`);
+          card.style.setProperty('--tilt-ry', `${ry}deg`);
+
+          // Multi-plane internal Z-separation parallax inside glass cards & hero chamber
+          card.style.setProperty('--card-px', `${(nx * 6.5).toFixed(2)}px`);
+          card.style.setProperty('--card-py', `${(ny * 6.5).toFixed(2)}px`);
+          card.style.setProperty('--hero-bg-x', `${(-nx * 16).toFixed(2)}px`);
+          card.style.setProperty('--hero-bg-y', `${(-ny * 14).toFixed(2)}px`);
+          card.style.setProperty('--hud-dx', `${(nx * 9).toFixed(2)}px`);
+          card.style.setProperty('--hud-dy', `${(ny * 7).toFixed(2)}px`);
         }
-      } else {
-        activeMagEl = null;
-        cursor.classList.remove('is-magnetic', 'has-label');
       }
-    });
 
-    document.addEventListener('pointerleave', () => cursor.classList.remove('is-visible'));
-
-    function loop() {
-      let tx = mx, ty = my;
-      if (activeMagEl) {
-        const rect = activeMagEl.getBoundingClientRect();
-        const pullX = (rect.left + rect.width / 2 - mx) * 0.22;
-        const pullY = (rect.top + rect.height / 2 - my) * 0.22;
-        tx += pullX;
-        ty += pullY;
+      if (ambientFieldCtrl && ambientFieldCtrl.setPointer) {
+        ambientFieldCtrl.setPointer(e.clientX, e.clientY);
       }
-      cx += (tx - cx) * 0.22;
-      cy += (ty - cy) * 0.22;
-      cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
-      requestAnimationFrame(loop);
-    }
-    requestAnimationFrame(loop);
 
-    // 3D Glass Card Tilt + Specular Sheen
-    document.addEventListener('pointermove', (e) => {
-      const card = e.target.closest('.glass-card');
-      if (!card) return;
-      const rect = card.getBoundingClientRect();
-      const px = e.clientX - rect.left;
-      const py = e.clientY - rect.top;
-      card.style.setProperty('--mx', `${px}px`);
-      card.style.setProperty('--my', `${py}px`);
+      const mag = e.target.closest('.btn-primary, .ct-brand-mark');
+      if (activeMagEl && activeMagEl !== mag) {
+        activeMagEl.style.setProperty('--mag-x', '0px');
+        activeMagEl.style.setProperty('--mag-y', '0px');
+      }
+      activeMagEl = mag || null;
 
-      if (card.dataset.tilt !== 'off') {
-        const rx = ((py / rect.height) - 0.5) * -6;
-        const ry = ((px / rect.width) - 0.5) * 6;
-        card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
+      if (mag) {
+        const rect = mag.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          const dx = Math.max(-4.5, Math.min(4.5, (e.clientX - (rect.left + rect.width / 2)) * 0.14));
+          const dy = Math.max(-4.5, Math.min(4.5, (e.clientY - (rect.top + rect.height / 2)) * 0.14));
+          mag.style.setProperty('--mag-x', `${dx.toFixed(2)}px`);
+          mag.style.setProperty('--mag-y', `${dy.toFixed(2)}px`);
+        }
+      }
+
+      const spotlight = qs('.ambient-spotlight');
+      if (spotlight) {
+        spotlight.style.setProperty('--bg-mx', `${e.clientX}px`);
+        spotlight.style.setProperty('--bg-my', `${e.clientY}px`);
       }
     });
 
     document.addEventListener('pointerout', (e) => {
-      const card = e.target.closest('.glass-card');
-      if (card && !card.contains(e.relatedTarget)) {
-        card.style.transform = '';
+      if (!e.relatedTarget) {
+        if (activeTiltEl) {
+          activeTiltEl.style.setProperty('--tilt-rx', '0deg');
+          activeTiltEl.style.setProperty('--tilt-ry', '0deg');
+          activeTiltEl.style.setProperty('--card-px', '0px');
+          activeTiltEl.style.setProperty('--card-py', '0px');
+          activeTiltEl.style.setProperty('--hero-bg-x', '0px');
+          activeTiltEl.style.setProperty('--hero-bg-y', '0px');
+          activeTiltEl.style.setProperty('--hud-dx', '0px');
+          activeTiltEl.style.setProperty('--hud-dy', '0px');
+          activeTiltEl = null;
+        }
+        if (activeMagEl) {
+          activeMagEl.style.setProperty('--mag-x', '0px');
+          activeMagEl.style.setProperty('--mag-y', '0px');
+          activeMagEl = null;
+        }
       }
     });
   }
 
   /* ------------------------------------------------------------------------
-     60fps Molecular Geometric Designs, Flowing Energy Waves & Constellation Engine
+     Bioluminescent Molecular Lattice & Bokeh Stage Canvas
      ------------------------------------------------------------------------ */
+  let ambientScrollBoost = 0;
+
   function initAmbientConstellation(canvas) {
+    if (!canvas) return;
+    if (global.ChemMolecule && typeof global.ChemMolecule.createAmbient3DField === 'function') {
+      ambientFieldCtrl = global.ChemMolecule.createAmbient3DField(canvas);
+      return;
+    }
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     let w = global.innerWidth;
     let h = global.innerHeight;
-    let pointer = { x: -999, y: -999 };
-    let tick = 0;
 
-    const nodes = Array.from({ length: 52 }, () => ({
+    const nodes = Array.from({ length: 40 }, (_, idx) => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      vx: (Math.random() - 0.5) * 0.45,
-      vy: (Math.random() - 0.5) * 0.45,
-      r: 2 + Math.random() * 2.8
-    }));
-
-    const hexRings = Array.from({ length: 8 }, (_, idx) => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      vx: (Math.random() - 0.5) * 0.25,
-      vy: (Math.random() - 0.5) * 0.25,
-      size: 26 + (idx % 4) * 14,
-      rot: Math.random() * Math.PI * 2,
-      vRot: (idx % 2 === 0 ? 1 : -1) * (0.003 + Math.random() * 0.004),
-      hasElectron: idx % 2 === 0
-    }));
-
-    const bubbles = Array.from({ length: 22 }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      vy: 0.35 + Math.random() * 0.65,
-      r: 2.5 + Math.random() * 4.5,
-      wobble: Math.random() * Math.PI * 2
+      vx: (Math.random() - 0.5) * 0.28,
+      vy: (Math.random() - 0.5) * 0.28,
+      r: idx % 5 === 0 ? (2.6 + Math.random() * 1.8) : (1.2 + Math.random() * 1.4),
+      glow: idx % 5 === 0
     }));
 
     function resize() {
@@ -821,142 +787,44 @@
     }
     resize();
     global.addEventListener('resize', resize);
-    global.addEventListener('pointermove', (e) => {
-      pointer.x = e.clientX;
-      pointer.y = e.clientY;
-    });
 
-    function getThemeColors(isDark, palName) {
-      if (palName === 'prism') {
-        return {
-          c1: isDark ? '129, 140, 248' : '99, 102, 241',
-          c2: isDark ? '244, 114, 182' : '236, 72, 153',
-          c3: isDark ? '34, 211, 238' : '6, 182, 212'
-        };
+    function getColors(isDark, palName) {
+      if (palName === 'viridian') {
+        return { node: isDark ? '45, 212, 191' : '15, 107, 91', link: isDark ? '96, 165, 250' : '30, 64, 175' };
       }
-      if (palName === 'solar') {
-        return {
-          c1: isDark ? '52, 211, 153' : '5, 150, 105',
-          c2: isDark ? '251, 191, 36' : '217, 119, 6',
-          c3: isDark ? '251, 113, 133' : '225, 29, 72'
-        };
+      if (palName === 'graphite') {
+        return { node: isDark ? '251, 191, 36' : '30, 41, 59', link: isDark ? '148, 163, 184' : '180, 83, 9' };
       }
-      return {
-        c1: isDark ? '45, 212, 191' : '13, 148, 136',
-        c2: isDark ? '56, 189, 248' : '37, 99, 235',
-        c3: isDark ? '167, 139, 250' : '124, 58, 237'
-      };
+      return { node: isDark ? '56, 189, 248' : '15, 76, 129', link: isDark ? '232, 141, 114' : '180, 83, 60' };
     }
 
     function frame() {
       ctx.clearRect(0, 0, w, h);
-      tick += 0.015;
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      const palName = document.documentElement.getAttribute('data-palette') || 'viridian';
-      const cols = getThemeColors(isDark, palName);
+      const palName = document.documentElement.getAttribute('data-palette') || 'cobalt';
+      const cols = getColors(isDark, palName);
+      ambientScrollBoost *= 0.92;
 
-      // 1. Flowing Double-Helix / Intersecting Energy Ribbons across viewport
-      [
-        { base: 0.24, amp: 38, freq: 0.0042, speed: 0.95, col: cols.c1 },
-        { base: 0.26, amp: 38, freq: 0.0042, speed: 0.95, col: cols.c2, phaseOff: Math.PI },
-        { base: 0.56, amp: 46, freq: 0.0034, speed: -0.75, col: cols.c2 },
-        { base: 0.80, amp: 32, freq: 0.0048, speed: 1.15, col: cols.c3 }
-      ].forEach((wv) => {
-        ctx.beginPath();
-        ctx.strokeStyle = `rgba(${wv.col}, ${isDark ? 0.34 : 0.26})`;
-        ctx.lineWidth = 2.2;
-        for (let x = 0; x <= w; x += 16) {
-          const y = h * wv.base + Math.sin(x * wv.freq + tick * wv.speed + (wv.phaseOff || 0)) * wv.amp + Math.cos(x * 0.002 - tick) * 14;
-          if (x === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-      });
-
-      // Helix rungs connecting top dual ribbons
-      ctx.strokeStyle = `rgba(${cols.c3}, ${isDark ? 0.22 : 0.16})`;
-      ctx.lineWidth = 1.1;
-      for (let x = 24; x < w; x += 64) {
-        const y1 = h * 0.24 + Math.sin(x * 0.0042 + tick * 0.95) * 38;
-        const y2 = h * 0.26 + Math.sin(x * 0.0042 + tick * 0.95 + Math.PI) * 38;
-        ctx.beginPath();
-        ctx.moveTo(x, y1);
-        ctx.lineTo(x, y2);
-        ctx.stroke();
-      }
-
-      // 2. Rotating Molecular Benzene Hexagons with Glowing Atom Vertices
-      hexRings.forEach((hx) => {
-        hx.x += hx.vx;
-        hx.y += hx.vy;
-        hx.rot += hx.vRot;
-        if (hx.x < -70) hx.x = w + 70;
-        if (hx.x > w + 70) hx.x = -70;
-        if (hx.y < -70) hx.y = h + 70;
-        if (hx.y > h + 70) hx.y = -70;
-
-        ctx.save();
-        ctx.translate(hx.x, hx.y);
-        ctx.rotate(hx.rot);
-        ctx.strokeStyle = `rgba(${cols.c1}, ${isDark ? 0.42 : 0.34})`;
-        ctx.lineWidth = 1.8;
-        ctx.beginPath();
-        const verts = [];
-        for (let s = 0; s < 6; s++) {
-          const ang = (s * Math.PI) / 3;
-          const px = Math.cos(ang) * hx.size;
-          const py = Math.sin(ang) * hx.size;
-          verts.push([px, py]);
-          if (s === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
-        ctx.closePath();
-        ctx.stroke();
-
-        // Vertex atom nodes
-        ctx.fillStyle = `rgba(${cols.c2}, ${isDark ? 0.55 : 0.45})`;
-        verts.forEach(([vx, vy]) => {
-          ctx.beginPath();
-          ctx.arc(vx, vy, 3, 0, Math.PI * 2);
-          ctx.fill();
-        });
-
-        // Inner aromatic ring
-        ctx.strokeStyle = `rgba(${cols.c2}, ${isDark ? 0.36 : 0.28})`;
-        ctx.setLineDash([5, 4]);
-        ctx.beginPath();
-        ctx.arc(0, 0, hx.size * 0.56, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        if (hx.hasElectron) {
-          const ex = Math.cos(tick * 2 + hx.rot) * (hx.size * 1.18);
-          const ey = Math.sin(tick * 2 + hx.rot) * (hx.size * 1.18);
-          ctx.fillStyle = `rgba(${cols.c3}, ${isDark ? 0.78 : 0.62})`;
-          ctx.beginPath();
-          ctx.arc(ex, ey, 3.8, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.restore();
-      });
-
-      // 3. Glowing Constellation Web & Pointer Magnetic Repulsion
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
         n.x += n.vx;
-        n.y += n.vy;
-        if (n.x < 0 || n.x > w) n.vx *= -1;
-        if (n.y < 0 || n.y > h) n.vy *= -1;
+        n.y += n.vy - ambientScrollBoost * (n.glow ? 0.35 : 0.16);
+        if (n.x < -10) n.x = w + 10;
+        if (n.x > w + 10) n.x = -10;
+        if (n.y < -10) n.y = h + 10;
+        if (n.y > h + 10) n.y = -10;
 
-        const dxP = n.x - pointer.x;
-        const dyP = n.y - pointer.y;
-        const distP = Math.hypot(dxP, dyP);
-        if (distP < 155 && distP > 1) {
-          n.x += (dxP / distP) * 1.05;
-          n.y += (dyP / distP) * 1.05;
+        if (n.glow) {
+          const rg = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.r * 6.5);
+          rg.addColorStop(0, `rgba(${cols.node}, ${isDark ? 0.34 : 0.2})`);
+          rg.addColorStop(1, `rgba(${cols.node}, 0)`);
+          ctx.fillStyle = rg;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r * 6.5, 0, Math.PI * 2);
+          ctx.fill();
         }
 
-        ctx.fillStyle = `rgba(${cols.c1}, ${isDark ? 0.68 : 0.52})`;
+        ctx.fillStyle = `rgba(${cols.node}, ${isDark ? 0.56 : 0.34})`;
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
         ctx.fill();
@@ -964,9 +832,9 @@
         for (let j = i + 1; j < nodes.length; j++) {
           const m = nodes[j];
           const d = Math.hypot(n.x - m.x, n.y - m.y);
-          if (d < 165) {
-            ctx.strokeStyle = `rgba(${cols.c2}, ${(1 - d / 165) * (isDark ? 0.36 : 0.28)})`;
-            ctx.lineWidth = 1.25;
+          if (d < 168) {
+            ctx.strokeStyle = `rgba(${cols.link}, ${(1 - d / 168) * (isDark ? 0.24 : 0.14)})`;
+            ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
             ctx.lineTo(m.x, m.y);
@@ -974,38 +842,136 @@
           }
         }
       }
-
-      // 4. Rising Specular Micro-Bubbles
-      bubbles.forEach((b) => {
-        b.y -= b.vy;
-        b.wobble += 0.03;
-        const bx = b.x + Math.sin(b.wobble) * 10;
-        if (b.y < -20) { b.y = h + 20; b.x = Math.random() * w; }
-        ctx.strokeStyle = `rgba(${cols.c3}, ${isDark ? 0.45 : 0.34})`;
-        ctx.lineWidth = 1.3;
-        ctx.beginPath();
-        ctx.arc(bx, b.y, b.r, 0, Math.PI * 2);
-        ctx.stroke();
-      });
-
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
   }
 
   /* ------------------------------------------------------------------------
-     Lenis Smooth Scroll + GSAP ScrollTrigger Choreography
+     DOM-Safe Cinematic Word Splitter & Scroll Typography Choreography
      ------------------------------------------------------------------------ */
+  function splitElementWords(rootEl) {
+    if (!rootEl || typeof document.createDocumentFragment !== 'function') return [];
+    if (rootEl.dataset && rootEl.dataset.ctSplit === '1') {
+      return qsa('.ct-word', rootEl);
+    }
+    if (!rootEl.childNodes) return [];
+
+    function walk(node, insideEmphasis) {
+      const children = Array.from(node.childNodes || []);
+      children.forEach((child) => {
+        if (child.nodeType === 1) {
+          // Leave dynamic ID targets & inline code tokens untouched so live updates never break
+          if (child.id || child.tagName === 'CODE' || child.tagName === 'SVG') return;
+          const nextEmph = insideEmphasis || (child.classList && child.classList.contains('serif-emphasis'));
+          walk(child, nextEmph);
+        } else if (child.nodeType === 3) {
+          const txt = child.nodeValue || '';
+          if (!txt.trim()) return;
+          const tokens = txt.split(/(\s+)/);
+          const frag = document.createDocumentFragment();
+          tokens.forEach((tok) => {
+            if (!tok) return;
+            if (/^\s+$/.test(tok)) {
+              frag.appendChild(document.createTextNode(tok));
+            } else {
+              const clip = document.createElement('span');
+              clip.className = 'ct-word-clip';
+              const inner = document.createElement('span');
+              inner.className = 'ct-word' + (insideEmphasis ? ' ct-word--emphasis' : '');
+              inner.textContent = tok;
+              clip.appendChild(inner);
+              frag.appendChild(clip);
+            }
+          });
+          if (child.parentNode) child.parentNode.replaceChild(frag, child);
+        }
+      });
+    }
+
+    walk(rootEl, false);
+    if (rootEl.dataset) rootEl.dataset.ctSplit = '1';
+    return qsa('.ct-word', rootEl);
+  }
+
+  function animateDynamicCards(container) {
+    if (!container || !global.gsap) return;
+    if (global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cards = Array.from(container.children || []);
+    if (!cards.length) return;
+    global.gsap.from(cards, {
+      y: 30,
+      scale: 0.965,
+      opacity: 0,
+      filter: 'blur(6px)',
+      duration: 0.7,
+      stagger: 0.055,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity,filter',
+      scrollTrigger: global.ScrollTrigger ? {
+        trigger: container,
+        start: 'top 92%',
+        once: true
+      } : undefined
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Lenis Smooth Scroll, Cinematic Text Reveals & 5-Plane Ultra Parallax
+     ------------------------------------------------------------------------ */
+  function updateScrollProgress(ratio) {
+    const clamped = Math.max(0, Math.min(1, Number.isFinite(ratio) ? ratio : 0));
+    const bar = qs('#ctScrollProgress');
+    if (bar) bar.style.setProperty('--scroll-progress', String(clamped.toFixed(4)));
+  }
+
   function initMotion() {
+    const reducedMotion = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) {
+      qsa('.section-header').forEach(el => el.classList.add('is-inview'));
+      return;
+    }
+
+    const isDesktop = (global.innerWidth || 1280) >= 960;
+    const headerEl = qs('#ctHeaderMount');
+    const syncHeaderState = (scrollYVal) => {
+      if (headerEl && headerEl.classList) {
+        headerEl.classList.toggle('is-scrolled', scrollYVal > 40);
+      }
+    };
+
+    const modulateMarquee = (velocity) => {
+      if (typeof document.getAnimations !== 'function') return;
+      const rate = Math.min(3.4, 1 + Math.abs(velocity || 0) * 0.09);
+      qsa('.marquee-track').forEach((track) => {
+        if (typeof track.getAnimations !== 'function') return;
+        track.getAnimations().forEach((anim) => {
+          anim.playbackRate = rate;
+        });
+      });
+    };
+
     if (global.Lenis) {
       lenisInstance = new global.Lenis({
-        duration: 1.08,
+        duration: 1.24,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        wheelMultiplier: 0.95,
         smoothWheel: true
+      });
+      lenisInstance.on('scroll', (e) => {
+        if (e && typeof e.progress === 'number') updateScrollProgress(e.progress);
+        if (e && typeof e.scroll === 'number') syncHeaderState(e.scroll);
+        if (ambientFieldCtrl && ambientFieldCtrl.setScroll) {
+          ambientFieldCtrl.setScroll(e ? e.scroll : 0, e ? e.velocity : 0);
+        }
+        if (e && typeof e.velocity === 'number') {
+          ambientScrollBoost = Math.max(-12, Math.min(12, e.velocity * 0.45));
+          modulateMarquee(e.velocity);
+        }
+        if (global.ScrollTrigger) global.ScrollTrigger.update();
       });
       if (global.gsap && global.ScrollTrigger) {
         global.gsap.registerPlugin(global.ScrollTrigger);
-        lenisInstance.on('scroll', global.ScrollTrigger.update);
         global.gsap.ticker.add((time) => lenisInstance.raf(time * 1000));
         global.gsap.ticker.lagSmoothing(0);
       } else {
@@ -1017,73 +983,458 @@
       }
     }
 
+    // Fallback progress + header morph + subtle stage parallax if GSAP ScrollTrigger or Lenis unavailable
+    const updateNativeScroll = () => {
+      const docEl = document.documentElement;
+      const scrollTop = (global.scrollY || (docEl && docEl.scrollTop) || 0);
+      const maxScroll = Math.max(1, ((docEl && docEl.scrollHeight) || 1000) - (global.innerHeight || 800));
+      syncHeaderState(scrollTop);
+      if (ambientFieldCtrl && ambientFieldCtrl.setScroll && !lenisInstance) {
+        ambientFieldCtrl.setScroll(scrollTop, 0);
+      }
+      if (!lenisInstance) updateScrollProgress(scrollTop / maxScroll);
+      if (!global.ScrollTrigger) {
+        const grid = qs('#ctBgStage .blueprint-grid');
+        const hex = qs('#ctBgStage .hex-lattice');
+        const aurora = qs('#ctBgStage .aurora-backdrop');
+        const ratio = scrollTop / maxScroll;
+        if (grid && grid.style) grid.style.transform = `translate3d(0, ${(-ratio * 130).toFixed(1)}px, 0)`;
+        if (hex && hex.style) hex.style.transform = `translate3d(${(-ratio * 28).toFixed(1)}px, ${(ratio * 105).toFixed(1)}px, 0)`;
+        if (aurora && aurora.style) aurora.style.transform = `translate3d(0, ${(-ratio * 80).toFixed(1)}px, 0)`;
+      }
+    };
+    if (global.addEventListener) {
+      global.addEventListener('scroll', updateNativeScroll, { passive: true });
+    }
+    updateNativeScroll();
+
     if (global.gsap) {
       if (global.ScrollTrigger) global.gsap.registerPlugin(global.ScrollTrigger);
 
-      // Reveal section headers cleanly without breaking initial visibility
-      qsa('.gsap-reveal').forEach((el) => {
-        global.gsap.from(el, {
-          y: 28,
+      // 1. Cinematic Hero Arrival Choreography (Split-Word Mask + Deblur + Media)
+      const heroScope = qs('[data-section="1"]') || qs('.auth-card');
+      if (heroScope) {
+        const heroH1 = qs('h1', heroScope);
+        const heroH1Words = heroH1 ? splitElementWords(heroH1) : [];
+        const heroLeadEl = qs('.hero-lead', heroScope);
+        const heroLeadWords = heroLeadEl ? splitElementWords(heroLeadEl) : [];
+        const heroEyebrow = qsa('.hero-kicker, .section-eyebrow', heroScope);
+        const heroSearch = qsa('.hero-search-bar', heroScope);
+        const heroActions = qsa('.hero-actions, .hero-spec-cell', heroScope);
+        const heroMedia = qsa('.hero-canvas-frame, .editorial-photo-frame, .hero-visual-stage', heroScope);
+        const tl = global.gsap.timeline({
+          delay: hasIncomingCurtainTransition ? 0.34 : 0.05,
+          defaults: { ease: 'expo.out' }
+        });
+
+        if (heroEyebrow.length) {
+          tl.fromTo(heroEyebrow,
+            { clipPath: 'inset(0 100% 0 0)', letterSpacing: '0.24em', opacity: 0.4 },
+            { clipPath: 'inset(0 0% 0 0)', letterSpacing: '0.09em', opacity: 1, duration: 0.85, clearProps: 'clipPath,letterSpacing,opacity' },
+            0
+          );
+        }
+        if (heroH1Words.length) {
+          tl.from(heroH1Words, {
+            yPercent: 122,
+            rotateZ: 2.8,
+            filter: 'blur(9px)',
+            opacity: 0,
+            duration: 1.05,
+            stagger: 0.048,
+            clearProps: 'transform,opacity,filter'
+          }, 0.05);
+        } else if (heroH1) {
+          tl.from(heroH1, { y: 32, filter: 'blur(8px)', opacity: 0, duration: 0.9, clearProps: 'transform,opacity,filter' }, 0.05);
+        }
+        if (heroLeadWords.length) {
+          tl.from(heroLeadWords, {
+            yPercent: 90,
+            filter: 'blur(5px)',
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.015,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity,filter'
+          }, 0.24);
+        }
+        if (heroSearch.length) {
+          tl.from(heroSearch, { y: 20, opacity: 0, filter: 'blur(6px)', duration: 0.72, clearProps: 'transform,opacity,filter' }, 0.38);
+        }
+        if (heroMedia.length) {
+          tl.from(heroMedia, {
+            clipPath: 'inset(8% 4% 8% 4% round 20px)',
+            scale: 1.06,
+            y: 26,
+            opacity: 0,
+            duration: 1.0,
+            clearProps: 'clipPath,transform,opacity'
+          }, 0.08);
+        }
+        if (heroActions.length) {
+          tl.from(heroActions, {
+            y: 20,
+            opacity: 0,
+            duration: 0.65,
+            stagger: 0.055,
+            clearProps: 'transform,opacity'
+          }, 0.42);
+        }
+      }
+
+      // 2. Scroll-Triggered Word-by-Word Section Headings, Eyebrow Sweeps & Descriptions
+      qsa('[data-section]:not([data-section="1"]) h2, .cta-banner h2').forEach((h2) => {
+        const words = splitElementWords(h2);
+        const trigCfg = global.ScrollTrigger ? {
+          trigger: h2,
+          start: 'top 91%',
+          once: true
+        } : undefined;
+        if (words.length) {
+          global.gsap.from(words, {
+            yPercent: 118,
+            rotateZ: 2.4,
+            filter: 'blur(10px)',
+            opacity: 0,
+            duration: 0.94,
+            stagger: 0.044,
+            ease: 'expo.out',
+            clearProps: 'transform,opacity,filter',
+            scrollTrigger: trigCfg
+          });
+        } else {
+          global.gsap.from(h2, {
+            y: 30,
+            filter: 'blur(8px)',
+            opacity: 0,
+            duration: 0.85,
+            ease: 'expo.out',
+            clearProps: 'transform,opacity,filter',
+            scrollTrigger: trigCfg
+          });
+        }
+      });
+
+      // Scroll-Triggered Section Eyebrows & Header Rules
+      qsa('[data-section]:not([data-section="1"]) .section-eyebrow, .cta-banner .mono-tag').forEach((eye) => {
+        global.gsap.fromTo(eye,
+          { clipPath: 'inset(0 100% 0 0)', letterSpacing: '0.24em', opacity: 0.35 },
+          {
+            clipPath: 'inset(0 0% 0 0)',
+            letterSpacing: '0.09em',
+            opacity: 1,
+            duration: 0.85,
+            ease: 'expo.out',
+            clearProps: 'clipPath,letterSpacing,opacity',
+            scrollTrigger: global.ScrollTrigger ? { trigger: eye, start: 'top 92%', once: true } : undefined
+          }
+        );
+      });
+
+      qsa('.section-header').forEach((hdr) => {
+        if (global.ScrollTrigger) {
+          global.ScrollTrigger.create({
+            trigger: hdr,
+            start: 'top 92%',
+            once: true,
+            onEnter: () => hdr.classList.add('is-inview')
+          });
+        } else {
+          hdr.classList.add('is-inview');
+        }
+      });
+
+      // 3. Word-by-Word Flowing Section Descriptions & CTA Paragraphs
+      qsa('.section-desc, .cta-banner p').forEach((desc) => {
+        const words = splitElementWords(desc);
+        if (!words.length) return;
+        global.gsap.from(words, {
+          yPercent: 75,
+          filter: 'blur(6px)',
           opacity: 0,
-          duration: 0.78,
+          duration: 0.72,
+          stagger: 0.014,
           ease: 'power3.out',
-          clearProps: 'transform,opacity',
+          clearProps: 'transform,opacity,filter',
           scrollTrigger: global.ScrollTrigger ? {
-            trigger: el,
-            start: 'top 94%',
+            trigger: desc,
+            start: 'top 93%',
             once: true
           } : undefined
         });
       });
 
-      // Staggered grid children entrances
+      // 4. Continuous Scroll-Scrubbed Word Illumination (Statement Bands)
+      qsa('[data-cine-scrub], .cine-scrub-statement').forEach((stmt) => {
+        const words = splitElementWords(stmt);
+        if (!words.length || !global.ScrollTrigger) return;
+        global.gsap.fromTo(words,
+          { opacity: 0.16, y: 12, filter: 'blur(3px)' },
+          {
+            opacity: 1,
+            y: 0,
+            filter: 'blur(0px)',
+            stagger: 0.055,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: stmt,
+              start: 'top 89%',
+              end: 'top 44%',
+              scrub: 0.65
+            }
+          }
+        );
+      });
+
+      // 5. Kinetic Background Typography Watermarks
+      qsa('.kinetic-watermark-track').forEach((track, idx) => {
+        if (!global.ScrollTrigger) return;
+        const fromX = idx % 2 === 0 ? -8 : 8;
+        global.gsap.fromTo(track,
+          { xPercent: fromX },
+          {
+            xPercent: -fromX,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: track.closest('section') || track,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 1.25
+            }
+          }
+        );
+      });
+
+      // 6. Architectural 3D Perspective Card Settle + Internal Typography Cascade
       qsa('.gsap-stagger').forEach((group) => {
-        const items = group.children;
-        if (!items || !items.length) return;
+        const items = Array.from(group.children || []);
+        if (!items.length) return;
         global.gsap.from(items, {
-          y: 24,
-          scale: 0.97,
+          transformPerspective: 1100,
+          rotateX: 6.5,
+          transformOrigin: '50% 0%',
+          y: 38,
+          scale: 0.96,
           opacity: 0,
-          duration: 0.65,
-          stagger: 0.08,
+          filter: 'blur(7px)',
+          duration: 0.84,
+          stagger: 0.075,
           ease: 'power3.out',
-          clearProps: 'transform,opacity',
+          clearProps: 'transform,opacity,filter',
           scrollTrigger: global.ScrollTrigger ? {
             trigger: group,
             start: 'top 92%',
             once: true
           } : undefined
         });
+
+        items.forEach((card, cardIdx) => {
+          const textTargets = qsa('h3, h4, p', card);
+          if (!textTargets.length) return;
+          global.gsap.from(textTargets, {
+            y: 20,
+            filter: 'blur(5px)',
+            opacity: 0,
+            duration: 0.68,
+            stagger: 0.06,
+            delay: 0.1 + cardIdx * 0.055,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity,filter',
+            scrollTrigger: global.ScrollTrigger ? {
+              trigger: group,
+              start: 'top 92%',
+              once: true
+            } : undefined
+          });
+        });
       });
 
-      // Scroll-scrubbed orbital ring rotations & aurora depth parallax
-      qsa('.orbital-spin-scroll').forEach((ring, i) => {
+      // Timeline nodes & FAQ items scroll reveal
+      qsa('.timeline-node, .faq-item').forEach((node, idx) => {
+        const innerText = qsa('h4, p, .faq-trigger', node);
+        const trig = global.ScrollTrigger ? { trigger: node, start: 'top 93%', once: true } : undefined;
+        global.gsap.from(node, {
+          y: 26,
+          opacity: 0,
+          filter: 'blur(5px)',
+          duration: 0.72,
+          delay: (idx % 4) * 0.05,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity,filter',
+          scrollTrigger: trig
+        });
+        if (innerText.length) {
+          global.gsap.from(innerText, {
+            y: 16,
+            opacity: 0,
+            duration: 0.62,
+            stagger: 0.04,
+            delay: 0.08 + (idx % 4) * 0.05,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: trig
+          });
+        }
+      });
+
+      // Aperture iris unclip on photography frames below the fold
+      qsa('[data-section]:not([data-section="1"]) .editorial-photo-frame, .sector-photo-media').forEach((frame) => {
         if (!global.ScrollTrigger) return;
-        global.gsap.to(ring, {
-          rotation: i % 2 === 0 ? 180 : -180,
-          ease: 'none',
+        global.gsap.from(frame, {
+          clipPath: 'inset(10% 4% 10% 4% round 14px)',
+          duration: 0.9,
+          ease: 'power3.out',
+          clearProps: 'clipPath',
           scrollTrigger: {
-            trigger: ring.closest('section') || document.body,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 1.2
+            trigger: frame,
+            start: 'top 92%',
+            once: true
           }
         });
       });
 
+      // Compliance SVG Ring draw-in
+      const auditRing = qs('#compAuditRingCircle');
+      if (auditRing) {
+        const targetOffset = auditRing.getAttribute('stroke-dashoffset') || '12';
+        global.gsap.fromTo(auditRing,
+          { strokeDashoffset: 427 },
+          {
+            strokeDashoffset: targetOffset,
+            duration: 1.45,
+            delay: hasIncomingCurtainTransition ? 0.45 : 0.15,
+            ease: 'power3.out'
+          }
+        );
+      }
+
+      // 7. Five-Plane Ultra Parallax System (ScrollTrigger Scrubbed)
       if (global.ScrollTrigger) {
-        qsa('.aurora-blob').forEach((blob, idx) => {
-          global.gsap.to(blob, {
-            yPercent: idx % 2 === 0 ? -18 : 16,
+        const bodyTrig = { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 1.3 };
+
+        // Plane A: Multi-rate Background Atmosphere, Orbs, Coordinate Grid, Hex Lattice & Reticle Rings
+        qsa('#ctBgStage .aurora-backdrop').forEach((el) => {
+          global.gsap.fromTo(el, { y: 0, scale: 1 }, { y: -125, scale: 1.08, ease: 'none', scrollTrigger: bodyTrig });
+        });
+        qsa('#ctBgStage .aurora-orbs').forEach((el) => {
+          global.gsap.fromTo(el, { y: 40 }, { y: -160, ease: 'none', scrollTrigger: { ...bodyTrig, scrub: 1.5 } });
+        });
+        qsa('#ctBgStage .blueprint-grid').forEach((el) => {
+          global.gsap.fromTo(el, { y: 30 }, { y: -220, ease: 'none', scrollTrigger: { ...bodyTrig, scrub: 1.05 } });
+        });
+        qsa('#ctBgStage .hex-lattice').forEach((el) => {
+          global.gsap.fromTo(el, { y: -35, x: 0 }, { y: 175, x: -45, ease: 'none', scrollTrigger: { ...bodyTrig, scrub: 1.5 } });
+        });
+        qsa('#ctBgStage .depth-ring-a').forEach((el) => {
+          global.gsap.fromTo(el, { rotation: 0, y: 0 }, { rotation: 54, y: -125, ease: 'none', scrollTrigger: { ...bodyTrig, scrub: 1.6 } });
+        });
+        qsa('#ctBgStage .depth-ring-b').forEach((el) => {
+          global.gsap.fromTo(el, { rotation: 0, y: 0 }, { rotation: -48, y: 110, ease: 'none', scrollTrigger: { ...bodyTrig, scrub: 1.6 } });
+        });
+
+        // Plane B: Optical Photography Depth inside Cropped Editorial Frames
+        qsa('.editorial-photo-frame img, .sector-photo-media img, .hero-glass-photo-bg').forEach((img) => {
+          const frame = img.parentElement || img;
+          global.gsap.fromTo(img,
+            { yPercent: -9, scale: 1.18 },
+            {
+              yPercent: 9,
+              scale: 1.18,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: frame,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: true
+              }
+            }
+          );
+        });
+
+        // Plane C: Desktop Multi-Column Depth Shear (Hero Split/Open + Bento & Grid Cards)
+        if (isDesktop) {
+          qsa('.hero-split, .hero-grid-open').forEach((hero) => {
+            const kids = hero.children;
+            if (kids && kids.length >= 2) {
+              global.gsap.fromTo(kids[0], { '--parallax-y': '0px' }, {
+                '--parallax-y': '-42px',
+                ease: 'none',
+                scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true }
+              });
+              global.gsap.fromTo(kids[1], { '--parallax-y': '0px' }, {
+                '--parallax-y': '50px',
+                ease: 'none',
+                scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true }
+              });
+            }
+          });
+
+          qsa('.bento-grid, .grid-2, .grid-3, .split-asymmetric, .split-asymmetric-rev, .stagger-grid-4').forEach((grid) => {
+            if (grid.closest && grid.closest('form, .sds-modal-backdrop, .ct-table')) return;
+            const children = Array.from(grid.children || []);
+            children.forEach((child, idx) => {
+              const isSplit = grid.classList && (grid.classList.contains('split-asymmetric') || grid.classList.contains('split-asymmetric-rev'));
+              const span = isSplit ? (idx % 2 === 0 ? -18 : 20) : (idx % 2 === 0 ? 11 : -13);
+              global.gsap.fromTo(child,
+                { '--parallax-y': `${span}px` },
+                {
+                  '--parallax-y': `${-span}px`,
+                  ease: 'none',
+                  scrollTrigger: {
+                    trigger: grid,
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: 0.95
+                  }
+                }
+              );
+            });
+          });
+        }
+
+        // Plane D: Architectural Conic Frames & CTA Bookend Optical Scale Settle
+        qsa('[data-section]:not([data-section="1"]) .conic-glow-frame, .cta-banner--obsidian').forEach((frame) => {
+          global.gsap.fromTo(frame,
+            { scale: 0.978 },
+            {
+              scale: 1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: frame,
+                start: 'top bottom',
+                end: 'top 38%',
+                scrub: 1
+              }
+            }
+          );
+        });
+
+        // Plane E: 3D Gyroscope Orbital Rings & Hero 3D Molecule Scroll Coupling
+        qsa('.orbital-spin-scroll').forEach((ring, i) => {
+          global.gsap.to(ring, {
+            rotation: i % 2 === 0 ? 155 : -155,
             ease: 'none',
             scrollTrigger: {
-              trigger: document.body,
-              start: 'top top',
-              end: 'bottom bottom',
-              scrub: 1.8
+              trigger: ring.closest('section') || document.body,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 1.25
             }
           });
         });
+
+        if (activeMoleculeCtrl && typeof activeMoleculeCtrl.setScrollProgress === 'function') {
+          const heroSec = qs('[data-section="1"]');
+          if (heroSec) {
+            global.ScrollTrigger.create({
+              trigger: heroSec,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: true,
+              onUpdate: (self) => activeMoleculeCtrl.setScrollProgress(self.progress)
+            });
+          }
+        }
       }
     }
   }
@@ -1103,7 +1454,7 @@
           activeMoleculeCtrl.setMolecule(key);
           const meta = global.ChemMolecule.MOLECULES[key];
           const label = qs('#heroMolLabel');
-          if (label && meta) label.textContent = `${meta.name} · CAS ${meta.cas}`;
+          if (label && meta) label.textContent = `${meta.name} Â· CAS ${meta.cas}`;
         });
       });
     }
@@ -1125,9 +1476,9 @@
           <div class="hero-search-hit" data-open-sds="${c.id}" data-cursor="SDS">
             <div>
               <strong>${escapeHtml(c.name)}</strong>
-              <span class="font-mono" style="font-size:0.78rem;color:var(--ink-muted);margin-left:8px;">CAS ${c.cas} · ${c.formula}</span>
+              <span class="font-mono" style="font-size:0.78rem;color:var(--ink-muted);margin-left:8px;">CAS ${c.cas} Â· ${c.formula}</span>
             </div>
-            <span class="badge ${hazardBadgeClass(c.hazardClass)}">${c.quantity} ${c.unit} · View SDS</span>
+            <span class="badge ${hazardBadgeClass(c.hazardClass)}">${c.quantity} ${c.unit} Â· View SDS</span>
           </div>
         `).join('');
       }
@@ -1162,7 +1513,7 @@
             <article class="glass-card chem-card ${spanClass}" data-cursor="SDS">
               <div class="chem-card-top">
                 <div>
-                  <span class="mono-tag" style="color:var(--ink-muted);">CAS ${c.cas} · ${c.zoneId}</span>
+                  <span class="mono-tag" style="color:var(--ink-muted);">CAS ${c.cas} Â· ${c.zoneId}</span>
                   <h3 style="margin-top:4px;font-size:1.15rem;">${escapeHtml(c.name)}</h3>
                 </div>
                 <span class="badge ${hazardBadgeClass(c.hazardClass)}">${c.hazardClass}</span>
@@ -1171,7 +1522,7 @@
                 ${renderLiquidTankSVG(pct, c.hazardClass, 'home-' + c.id)}
                 <div style="flex:1;min-width:0;">
                   <div class="font-mono" style="font-size:1.35rem;font-weight:700;">${c.quantity} <span style="font-size:0.85rem;color:var(--ink-muted);">/ ${c.capacity} ${c.unit}</span></div>
-                  <div class="font-mono" style="font-size:0.75rem;color:var(--ink-muted);margin:4px 0 10px;">Batch ${c.batch} · ${c.storageTemp}</div>
+                  <div class="font-mono" style="font-size:0.75rem;color:var(--ink-muted);margin:4px 0 10px;">Batch ${c.batch} Â· ${c.storageTemp}</div>
                   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                     <span class="badge ${exp.badge}">${exp.label}</span>
                     <button type="button" class="btn btn-glass btn-sm" data-open-sds="${c.id}">16-Sec SDS</button>
@@ -1248,9 +1599,9 @@
     if (waveCanvas) {
       const wCtx = waveCanvas.getContext('2d');
       const SCENARIOS = {
-        baseline: { amp: 20, freq: 0.025, color1: '#0D9488', color2: '#38BDF8', badge: 'badge-safe', status: 'NOMINAL · 0.02 ppm VOC', action: 'All 4 zones within nominal TLV limits. Fume hood exhaust running at 112 fpm.' },
-        vapor:    { amp: 46, freq: 0.055, color1: '#F59E0B', color2: '#38BDF8', badge: 'badge-warn', status: 'ELEVATED · 18.4 ppm ACETONE', action: 'Auto-Triggered: Zone A EX-Proof purge fan boosted to 180 fpm · Acetone SDS queued.' },
-        cryo:     { amp: 58, freq: 0.072, color1: '#E11D48', color2: '#A78BFA', badge: 'badge-hazard', status: 'CRITICAL · ZONE B THERMAL DRIFT', action: 'Auto-Triggered: Peroxide Vault B backup chiller engaged · EHS Officer paged.' }
+        baseline: { amp: 20, freq: 0.025, color1: '#0F766E', color2: '#0F4C81', badge: 'badge-safe', status: 'NOMINAL Â· 0.02 ppm VOC', action: 'All 4 zones within nominal TLV limits. Fume hood exhaust running at 112 fpm.' },
+        vapor:    { amp: 46, freq: 0.055, color1: '#D97706', color2: '#0F4C81', badge: 'badge-warn', status: 'ELEVATED Â· 18.4 ppm ACETONE', action: 'Auto-Triggered: Zone A EX-Proof purge fan boosted to 180 fpm Â· Acetone SDS queued.' },
+        cryo:     { amp: 58, freq: 0.072, color1: '#BE123C', color2: '#B4533C', badge: 'badge-hazard', status: 'CRITICAL Â· ZONE B THERMAL DRIFT', action: 'Auto-Triggered: Peroxide Vault B backup chiller engaged Â· EHS Officer paged.' }
       };
       let currentMode = 'baseline';
       let phase = 0;
@@ -1355,7 +1706,7 @@
       inlineSdsMount.innerHTML = `
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center;margin-bottom:18px;">
           <div>
-            <span class="mono-tag" style="color:var(--accent-coral);">Inline Vault Preview · CAS ${chem.cas}</span>
+            <span class="mono-tag" style="color:var(--accent-coral);">Inline Vault Preview Â· CAS ${chem.cas}</span>
             <h3 style="margin-top:4px;">${escapeHtml(chem.name)} (${chem.formula})</h3>
             <p style="font-size:0.88rem;margin-top:4px;">${escapeHtml(chem.hStatements)}</p>
           </div>
@@ -1367,7 +1718,7 @@
         <div class="grid-4">
           ${chem.sds.slice(0, 4).map(sec => `
             <div class="sds-section-box">
-              <h4>Sec ${String(sec.num).padStart(2, '0')} · ${escapeHtml(sec.title)}</h4>
+              <h4>Sec ${String(sec.num).padStart(2, '0')} Â· ${escapeHtml(sec.title)}</h4>
               <p style="font-size:0.82rem;">${escapeHtml(sec.body)}</p>
             </div>
           `).join('')}
@@ -1411,7 +1762,7 @@
                   <div>
                     <span class="mono-tag" style="color:var(--ink-muted);">CAS ${c.cas}</span>
                     <h3 style="font-size:1.08rem;margin-top:2px;">${escapeHtml(c.name)}</h3>
-                    <span class="font-mono" style="font-size:0.76rem;color:var(--ink-secondary);">${c.formula} · ${c.purity}</span>
+                    <span class="font-mono" style="font-size:0.76rem;color:var(--ink-secondary);">${c.formula} Â· ${c.purity}</span>
                   </div>
                 </div>
                 <span class="badge ${hazardBadgeClass(c.hazardClass)}">${c.hazardClass}</span>
@@ -1449,7 +1800,7 @@
             </div>
             <h4 style="font-size:1rem;margin-bottom:10px;">${escapeHtml(z.name)}</h4>
             <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.86rem;">
-              <span>Temp: <strong class="zone-live-temp">${z.currentTemp.toFixed(1)} °C</strong></span>
+              <span>Temp: <strong class="zone-live-temp">${z.currentTemp.toFixed(1)} Â°C</strong></span>
               <span>RH: <strong>${z.humidity}%</strong></span>
             </div>
             <div class="font-mono" style="font-size:0.74rem;color:var(--ink-muted);margin-top:6px;">${escapeHtml(z.ventilation)}</div>
@@ -1544,19 +1895,19 @@
         const base = parseFloat(el.textContent);
         if (!Number.isNaN(base)) {
           const delta = (Math.random() - 0.5) * 0.2;
-          el.textContent = (base + delta).toFixed(1) + ' °C';
+          el.textContent = (base + delta).toFixed(1) + ' Â°C';
         }
       });
     }, 4000);
 
     // Section 4 (Inventory): Interactive NFPA 704 Diamond & GHS Decoder
-    const nfpaState = { health: 2, flam: 3, instab: 0, spec: '—' };
+    const nfpaState = { health: 2, flam: 3, instab: 0, spec: 'â€”' };
     const NFPA_NOTES = {
       health: ['0: Normal material', '1: Slight irritation hazard', '2: Intense/temporary hazard (PPE req.)', '3: Serious short-exposure injury (SCBA)', '4: Lethal exposure even briefly'],
-      flam:   ['0: Will not burn', '1: Must be preheated (>93 °C)', '2: Moderate heating required (38–93 °C)', '3: Ignites at ambient temp (<23 °C)', '4: Flash gas at room temp'],
+      flam:   ['0: Will not burn', '1: Must be preheated (>93 Â°C)', '2: Moderate heating required (38â€“93 Â°C)', '3: Ignites at ambient temp (<23 Â°C)', '4: Flash gas at room temp'],
       instab: ['0: Normally stable', '1: Unstable if heated', '2: Violent chemical change possible', '3: Shock/heat may detonate', '4: Readily detonates at room temp']
     };
-    const SPEC_CYCLE = ['—', 'OX', 'W', 'SA'];
+    const SPEC_CYCLE = ['â€”', 'OX', 'W', 'SA'];
     function syncNfpaUI() {
       const hEl = qs('#nfpaValHealth');
       const fEl = qs('#nfpaValFlam');
@@ -1599,7 +1950,7 @@
         return `
           <div class="glass-card" style="padding:16px;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-              <span class="mono-tag" style="color:var(--accent-coral);">${w.id} · RCRA ${escapeHtml(w.rcra)}</span>
+              <span class="mono-tag" style="color:var(--accent-coral);">${w.id} Â· RCRA ${escapeHtml(w.rcra)}</span>
               <span class="badge ${w.status === 'MANIFESTED' ? 'badge-safe' : 'badge-warn'}">${w.status}</span>
             </div>
             <h4 style="font-size:1rem;margin-bottom:8px;">${escapeHtml(w.stream)}</h4>
@@ -1686,7 +2037,7 @@
                 <span>${cls}</span>
                 <strong>${count} SKUs</strong>
               </div>
-              <div style="height:14px;border-radius:999px;background:rgba(13,148,136,0.14);overflow:hidden;">
+              <div style="height:12px;border-radius:999px;background:var(--bg-secondary);overflow:hidden;">
                 <div style="height:100%;width:${wPct}%;border-radius:999px;background:linear-gradient(90deg, ${c1}, ${c2});transition:width 0.7s ease;"></div>
               </div>
             </div>
@@ -1697,10 +2048,10 @@
       const expiryChart = qs('#compExpirySvg');
       if (expiryChart) {
         const buckets = [
-          { label: '<30d', count: state.chemicals.filter(c => Store.daysUntilExpiry(c.expiry) <= 30).length, color: '#E11D48' },
-          { label: '31-90d', count: state.chemicals.filter(c => { const d = Store.daysUntilExpiry(c.expiry); return d > 30 && d <= 90; }).length, color: '#F59E0B' },
-          { label: '91-180d', count: state.chemicals.filter(c => { const d = Store.daysUntilExpiry(c.expiry); return d > 90 && d <= 180; }).length, color: '#38BDF8' },
-          { label: '180d+', count: state.chemicals.filter(c => Store.daysUntilExpiry(c.expiry) > 180).length, color: '#059669' }
+          { label: '<30d', count: state.chemicals.filter(c => Store.daysUntilExpiry(c.expiry) <= 30).length, color: '#BE123C' },
+          { label: '31-90d', count: state.chemicals.filter(c => { const d = Store.daysUntilExpiry(c.expiry); return d > 30 && d <= 90; }).length, color: '#D97706' },
+          { label: '91-180d', count: state.chemicals.filter(c => { const d = Store.daysUntilExpiry(c.expiry); return d > 90 && d <= 180; }).length, color: '#0F4C81' },
+          { label: '180d+', count: state.chemicals.filter(c => Store.daysUntilExpiry(c.expiry) > 180).length, color: '#0F766E' }
         ];
         const maxC = Math.max(...buckets.map(b => b.count), 1);
         expiryChart.innerHTML = `
@@ -1770,9 +2121,9 @@
 
     // Section 5 (Compliance): Interactive Spill Drill Playbook
     const DRILLS = {
-      acid: ['1. Evacuate immediate fume bench & pull localized exhaust boost.', '2. Don Viton gauntlets + polycarbonate face shield.', '3. Surround perimeter with Sodium Bicarbonate neutralizer.', '4. Verify pH 6.5–8.5 via indicator strip before hazardous waste bagging.'],
+      acid: ['1. Evacuate immediate fume bench & pull localized exhaust boost.', '2. Don Viton gauntlets + polycarbonate face shield.', '3. Surround perimeter with Sodium Bicarbonate neutralizer.', '4. Verify pH 6.5â€“8.5 via indicator strip before hazardous waste bagging.'],
       solvent: ['1. Eliminate all spark/hotplate ignition sources within 6m.', '2. Engage Zone A EX-Proof ventilation purge override.', '3. Deploy vermiculite / alcohol-resistant polymer absorbent pads.', '4. Manifest spent pads under RCRA D001 sealed steel drum.'],
-      azide: ['1. Lock Vault B perimeter — NEVER flush Sodium Azide into copper/lead drains.', '2. Wear double nitrile + P100 particulate respirator.', '3. Neutralize cautiously with nitrous acid or ceric ammonium nitrate SOP.', '4. Log mandatory dual-custody EHS incident debrief.']
+      azide: ['1. Lock Vault B perimeter â€” NEVER flush Sodium Azide into copper/lead drains.', '2. Wear double nitrile + P100 particulate respirator.', '3. Neutralize cautiously with nitrous acid or ceric ammonium nitrate SOP.', '4. Log mandatory dual-custody EHS incident debrief.']
     };
     function renderDrill(key) {
       const mount = qs('#compDrillSteps');
@@ -1877,7 +2228,7 @@
       const confirmEl = qs('#contactConfirmBox');
       if (confirmEl) {
         confirmEl.style.display = 'block';
-        confirmEl.innerHTML = `<strong>Dispatch Confirmed · ${ticketId}</strong><p style="font-size:0.88rem;margin-top:4px;">Your ${escapeHtml(cat)} request has been routed to our on-call chemical safety specialist.</p>`;
+        confirmEl.innerHTML = `<strong>Dispatch Confirmed Â· ${ticketId}</strong><p style="font-size:0.88rem;margin-top:4px;">Your ${escapeHtml(cat)} request has been routed to our on-call chemical safety specialist.</p>`;
       }
       showToast(`Support ticket ${ticketId} dispatched.`);
       e.target.reset();
@@ -1914,7 +2265,7 @@
         </div>
         <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center;">
           <span class="badge badge-coral">SLA Guarantee: ${r.sla}</span>
-          <span class="font-mono" style="font-size:0.82rem;color:var(--ink-secondary);">${r.hub} — ${r.note}</span>
+          <span class="font-mono" style="font-size:0.82rem;color:var(--ink-secondary);">${r.hub} â€” ${r.note}</span>
         </div>
       `;
     }
@@ -1940,7 +2291,7 @@
       const box = qs('#wksConfirmBox');
       if (box) {
         box.style.display = 'block';
-        box.innerHTML = `<strong>Confirmed · ${booking.id}</strong> — ${escapeHtml(booking.topic)} for ${booking.teamSize} lab personnel on <span class="font-mono">${booking.date}</span>.`;
+        box.innerHTML = `<strong>Confirmed Â· ${booking.id}</strong> â€” ${escapeHtml(booking.topic)} for ${booking.teamSize} lab personnel on <span class="font-mono">${booking.date}</span>.`;
       }
       e.target.reset();
     });
@@ -2028,14 +2379,14 @@
       const metaEl = qs('#dashUserMeta');
       const authStatusBadge = qs('#dashSessionBadge');
       if (nameEl) nameEl.textContent = user.name;
-      if (metaEl) metaEl.textContent = `${user.bay} · ${user.clearance} · ${user.email}`;
+      if (metaEl) metaEl.textContent = `${user.bay} Â· ${user.clearance} Â· ${user.email}`;
       if (authStatusBadge) authStatusBadge.textContent = session ? 'LIVE AUTHENTICATED SESSION' : 'DEMO PREVIEW MODE (SIGN IN VIA PORTAL)';
 
       // Populate Dispense Chemical Dropdown + Quick Dispense Select
       const dispSelect = qs('#dispChemSelect');
       if (dispSelect) {
         const prev = dispSelect.value;
-        dispSelect.innerHTML = state.chemicals.map(c => `<option value="${c.id}">${escapeHtml(c.name)} — ${c.quantity} ${c.unit} avail (${c.zoneId})</option>`).join('');
+        dispSelect.innerHTML = state.chemicals.map(c => `<option value="${c.id}">${escapeHtml(c.name)} â€” ${c.quantity} ${c.unit} avail (${c.zoneId})</option>`).join('');
         if (prev && state.chemicals.some(c => c.id === prev)) dispSelect.value = prev;
       }
 
@@ -2048,7 +2399,7 @@
         kpiMount.innerHTML = `
           <div class="glass-card" style="padding:20px;"><span class="mono-tag" style="color:var(--accent-coral);">Active Bench SKUs</span><div class="font-mono" style="font-size:2rem;font-weight:700;margin-top:8px;">${state.chemicals.length}</div><p style="font-size:0.82rem;">Synced with Admin Vault</p></div>
           <div class="glass-card" style="padding:20px;"><span class="mono-tag" style="color:var(--accent-coral);">Total Dispensed</span><div class="font-mono" style="font-size:2rem;font-weight:700;margin-top:8px;">${totalDispensed} <span style="font-size:1rem;">L/kg</span></div><p style="font-size:0.82rem;">${myMoves.length} logged withdrawals</p></div>
-          <div class="glass-card" style="padding:20px;"><span class="mono-tag" style="color:var(--accent-hazard);">Critical Expiries</span><div class="font-mono" style="font-size:2rem;font-weight:700;margin-top:8px;color:var(--accent-hazard);">${expiringSoon}</div><p style="font-size:0.82rem;">Compounds expiring ≤ 30 days</p></div>
+          <div class="glass-card" style="padding:20px;"><span class="mono-tag" style="color:var(--accent-hazard);">Critical Expiries</span><div class="font-mono" style="font-size:2rem;font-weight:700;margin-top:8px;color:var(--accent-hazard);">${expiringSoon}</div><p style="font-size:0.82rem;">Compounds expiring â‰¤ 30 days</p></div>
           <div class="glass-card" style="padding:20px;"><span class="mono-tag" style="color:var(--accent-safe);">Safety Score</span><div class="font-mono" style="font-size:2rem;font-weight:700;margin-top:8px;color:var(--accent-safe);">99.6%</div><p style="font-size:0.82rem;">Zero containment anomalies</p></div>
         `;
       }
@@ -2063,7 +2414,7 @@
             <article class="glass-card chem-card" data-cursor="SDS">
               <div class="chem-card-top">
                 <div>
-                  <span class="mono-tag" style="color:var(--ink-muted);">${c.zoneId} · CAS ${c.cas}</span>
+                  <span class="mono-tag" style="color:var(--ink-muted);">${c.zoneId} Â· CAS ${c.cas}</span>
                   <h3 style="font-size:1.05rem;margin-top:3px;">${escapeHtml(c.name)}</h3>
                 </div>
                 <span class="badge ${hazardBadgeClass(c.hazardClass)}">${c.hazardClass}</span>
@@ -2184,7 +2535,7 @@
       const metrics = Store.computeMetrics();
       const sess = Store.getSession();
       const adminNameEl = qs('#adminUserTitle');
-      if (adminNameEl) adminNameEl.textContent = sess && sess.role === 'admin' ? sess.name : 'Marcus Thorne · Chief Safety Officer';
+      if (adminNameEl) adminNameEl.textContent = sess && sess.role === 'admin' ? sess.name : 'Marcus Thorne Â· Chief Safety Officer';
 
       // Section 1: Telemetry KPIs
       const kpiMount = qs('#adminKpiGrid');
@@ -2207,7 +2558,7 @@
           const exp = Store.getExpiryStatus(c);
           return `
             <tr>
-              <td><strong style="color:var(--ink-primary);">${escapeHtml(c.name)}</strong><br><span class="font-mono" style="font-size:0.75rem;">CAS ${c.cas} · ${c.formula}</span></td>
+              <td><strong style="color:var(--ink-primary);">${escapeHtml(c.name)}</strong><br><span class="font-mono" style="font-size:0.75rem;">CAS ${c.cas} Â· ${c.formula}</span></td>
               <td><span class="badge ${hazardBadgeClass(c.hazardClass)}">${c.hazardClass}</span></td>
               <td class="font-mono"><strong>${c.quantity}</strong> / ${c.capacity} ${c.unit} <span style="color:var(--ink-muted);">(${pct}%)</span></td>
               <td class="font-mono">${c.zoneId}</td>
@@ -2237,8 +2588,8 @@
               </div>
               <h3 style="font-size:1.1rem;margin-bottom:8px;">${escapeHtml(z.name)}</h3>
               <div class="font-mono" style="font-size:0.84rem;color:var(--ink-secondary);display:flex;flex-direction:column;gap:4px;margin-bottom:14px;">
-                <span>Sensor Temp: <strong>${z.currentTemp} °C</strong> (Target ${z.targetTemp})</span>
-                <span>Humidity: <strong>${z.humidity}%</strong> · SKUs Stored: <strong>${skusInZone}</strong></span>
+                <span>Sensor Temp: <strong>${z.currentTemp} Â°C</strong> (Target ${z.targetTemp})</span>
+                <span>Humidity: <strong>${z.humidity}%</strong> Â· SKUs Stored: <strong>${skusInZone}</strong></span>
                 <span>Ventilation: ${escapeHtml(z.ventilation)}</span>
               </div>
               <button type="button" class="btn ${z.locked ? 'btn-primary' : 'btn-danger'} btn-sm" data-toggle-zone="${z.id}">
@@ -2261,7 +2612,7 @@
                 <span class="badge ${ins.status === 'VERIFIED' ? 'badge-safe' : 'badge-warn'}">${ins.status}</span>
               </div>
               <h4 style="font-size:1rem;margin-bottom:6px;">${escapeHtml(ins.framework)}</h4>
-              <p style="font-size:0.84rem;margin-bottom:12px;">Inspector: ${escapeHtml(ins.inspector)} · Score: <strong>${ins.score}%</strong></p>
+              <p style="font-size:0.84rem;margin-bottom:12px;">Inspector: ${escapeHtml(ins.inspector)} Â· Score: <strong>${ins.score}%</strong></p>
               <button type="button" class="btn btn-glass btn-sm" data-complete-insp="${ins.id}">Mark Audit Verified</button>
             </div>
           `).join('')}
@@ -2290,7 +2641,7 @@
                 <span class="badge ${r.status === 'APPROVED' ? 'badge-safe' : r.status === 'REJECTED' ? 'badge-hazard' : 'badge-warn'}">${r.status}</span>
               </div>
               <strong>${escapeHtml(r.chemName)} (+${r.qty} ${r.unit})</strong>
-              <p style="font-size:0.84rem;">By ${escapeHtml(r.requester)} — ${escapeHtml(r.reason)}</p>
+              <p style="font-size:0.84rem;">By ${escapeHtml(r.requester)} â€” ${escapeHtml(r.reason)}</p>
             </div>
             ${r.status === 'PENDING' ? `
               <div style="display:flex;gap:8px;">
@@ -2322,7 +2673,7 @@
     const modal = qs('#adminCrudModal');
     function openCrudModal(chem) {
       editingChemId = chem ? chem.id : null;
-      qs('#crudModalTitle').textContent = chem ? `Edit Compound · ${chem.id}` : 'Register New Chemical SKU';
+      qs('#crudModalTitle').textContent = chem ? `Edit Compound Â· ${chem.id}` : 'Register New Chemical SKU';
       qs('#crudName').value = chem ? chem.name : '';
       qs('#crudFormula').value = chem ? chem.formula : '';
       qs('#crudCas').value = chem ? chem.cas : '';
@@ -2461,7 +2812,7 @@
         <button type="button" class="glass-card" style="padding:16px;text-align:left;cursor:pointer;" data-open-sds="${c.id}">
           <span class="mono-tag" style="color:var(--accent-coral);">CAS ${c.cas}</span>
           <h4 style="margin-top:4px;font-size:1rem;">${escapeHtml(c.name)}</h4>
-          <span class="font-mono" style="font-size:0.78rem;color:var(--ink-muted);">${c.formula} · ${c.quantity} ${c.unit}</span>
+          <span class="font-mono" style="font-size:0.78rem;color:var(--ink-muted);">${c.formula} Â· ${c.quantity} ${c.unit}</span>
         </button>
       `).join('');
     }
@@ -2524,29 +2875,108 @@
   }
 
   /* ------------------------------------------------------------------------
+     First-visit home preloader & home-first routing
+     ------------------------------------------------------------------------ */
+  const PRELOADER_KEY = 'chemtrack_preloader_seen';
+  const HOME_PAGE = 'index.html';
+
+  function isHomePage() {
+    return (document.body.dataset.page || '') === 'home';
+  }
+
+  function enforceHomeFirstVisit() {
+    // Ensure first website entry lands on home page (once per session)
+    const seen = safeSessionGet(PRELOADER_KEY) === '1';
+    if (!isHomePage() && !seen) {
+      global.location.replace(HOME_PAGE);
+      return true;
+    }
+    return false;
+  }
+
+  function initHomePreloader() {
+    if (!isHomePage()) return;
+    const preloader = qs('#ctPreloader');
+    if (!preloader) return;
+
+    const seen = safeSessionGet(PRELOADER_KEY) === '1';
+    if (seen) {
+      document.documentElement.classList.remove('ct-show-preloader');
+      preloader.classList.remove('is-active', 'is-leaving');
+      preloader.style.display = 'none';
+      return;
+    }
+
+    // Inline script in index.html is the primary controller (with hard fallback).
+    // This is only a safety net in case it didn't run.
+    if (preloader.dataset.done === '1') return;
+    if (!preloader.classList.contains('is-active') && !document.documentElement.classList.contains('ct-show-preloader')) {
+      return;
+    }
+
+    const finish = () => {
+      if (preloader.dataset.done === '1') return;
+      preloader.dataset.done = '1';
+      preloader.classList.add('is-leaving');
+      preloader.setAttribute('aria-hidden', 'true');
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+      document.documentElement.classList.remove('ct-show-preloader');
+      safeSessionSet(PRELOADER_KEY, '1');
+      setTimeout(() => {
+        preloader.classList.remove('is-active', 'is-leaving');
+        preloader.style.display = 'none';
+      }, 500);
+    };
+
+    setTimeout(finish, 2600);
+    if (document.readyState === 'complete') finish();
+    else global.addEventListener('load', finish, { once: true });
+  }
+
+  /* ------------------------------------------------------------------------
      Boot Sequence
      ------------------------------------------------------------------------ */
-  document.addEventListener('DOMContentLoaded', () => {
-    mountSharedChrome();
-    mountCurtainAndTransitions();
-    initCursorAndTilt();
-    initMotion();
+  // Redirect to home on very first site entry (before mounting UI)
+  if (enforceHomeFirstVisit()) {
+    // stop further boot on this page
+  } else {
+    const boot = () => {
+      initHomePreloader();
+      mountSharedChrome();
+      mountCurtainAndTransitions();
 
-    const page = document.body.dataset.page;
-    const initMap = {
-      home: initHomePage,
-      about: initAboutPage,
-      inventory: initInventoryPage,
-      compliance: initCompliancePage,
-      contact: initContactPage,
-      login: initLoginPage,
-      dashboard: initDashboardPage,
-      admin: initAdminPage,
-      '404': init404Page,
-      maintenance: initMaintenancePage
+      const page = document.body.dataset.page;
+      const initMap = {
+        home: initHomePage,
+        about: initAboutPage,
+        inventory: initInventoryPage,
+        compliance: initCompliancePage,
+        contact: initContactPage,
+        login: initLoginPage,
+        dashboard: initDashboardPage,
+        admin: initAdminPage,
+        '404': init404Page,
+        maintenance: initMaintenancePage
+      };
+      if (initMap[page]) initMap[page]();
+
+      initCursorAndTilt();
+      initMotion();
+      if (global.ScrollTrigger) {
+        global.ScrollTrigger.refresh();
+        if (global.addEventListener) {
+          global.addEventListener('load', () => global.ScrollTrigger && global.ScrollTrigger.refresh());
+        }
+      }
     };
-    if (initMap[page]) initMap[page]();
-  });
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', boot, { once: true });
+    } else {
+      boot();
+    }
+  }
 
   global.ChemUI = {
     openSdsModal,
@@ -2556,3 +2986,4 @@
     renderGhsDiamondSVG
   };
 })(typeof window !== 'undefined' ? window : globalThis);
+

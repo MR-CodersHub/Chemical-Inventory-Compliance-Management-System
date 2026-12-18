@@ -1,35 +1,37 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="light">
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ChemTrack — Chemical Inventory &amp; Compliance Management System</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230D9488'/%3E%3Cpath d='M24 14h16M27 14v12L14 48a4 4 0 0 0 3.5 6h29a4 4 0 0 0 3.5-6L37 26V14' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>ChemTrack â€” Chemical Inventory &amp; Compliance Management System</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F4C81'/%3E%3Cpath d='M24 14h16M27 14v12L14 48a4 4 0 0 0 3.5 6h29a4 4 0 0 0 3.5-6L37 26V14' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400..600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400..500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/data.js"></script>
+
 </head>
 <body data-page="home">
+
   <header id="ctHeaderMount"></header>
 
   <main class="ct-main">
-    <!-- SECTION 1: Split-Glass Hero with Conic Glow Frame, Three.js 3D Molecule & Quick CAS Search -->
+    <!-- SECTION 1: Cinematic Open Editorial Hero + Obsidian 3D Molecular Stage -->
     <section class="ct-section" data-section="1">
       <div class="ct-container">
-        <div class="conic-glow-frame">
-          <div class="glass-panel hero-split">
+        <div class="hero-cinema-stage">
+          <div class="hero-grid-open">
             <div>
               <div class="hero-kicker">
                 <span class="pulse-dot"></span>
-                <span>SECTION 01/08 · ORBITAL CONTAINMENT HUD</span>
+                <span>ORBITAL CONTAINMENT HUD Â· V4.2</span>
               </div>
               <h1>
                 Precision <span class="serif-emphasis">Molecular</span> Control for Modern Labs
               </h1>
               <p class="hero-lead">
-                Real-time volumetric chemical tracking, automated GHS hazard radars, 16-section SDS intelligence, and deterministic co-storage compatibility engineered in bespoke liquid glass.
+                Real-time volumetric chemical tracking, automated GHS hazard radars, 16-section SDS intelligence, and deterministic co-storage compatibility engineered for zero-incident laboratories.
               </p>
 
               <div class="hero-search-bar">
@@ -38,22 +40,42 @@
               </div>
               <div id="heroSearchResults" class="hero-search-results" role="listbox" aria-label="Matching chemicals"></div>
 
-              <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:1.5rem;">
+              <div class="hero-actions" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:1.5rem;">
                 <a href="inventory.html" class="btn btn-primary" data-cursor="VAULT">Explore SDS Vault</a>
                 <a href="login.html" class="btn btn-glass" data-cursor="PORTAL">Launch Lab Portal</a>
               </div>
             </div>
 
-            <div class="hero-canvas-frame float-slow" data-cursor="ORBIT">
+            <div class="hero-canvas-frame hero-canvas-stage--obsidian viewport-reticle float-slow" data-cursor="ORBIT">
+              <div class="hero-sweep-beam" aria-hidden="true"></div>
               <img src="assets/lab-hero-glassware.jpg" alt="Borosilicate laboratory flasks and bioluminescent reagents" class="hero-glass-photo-bg">
-              <div class="hud-corner-tl" id="heroMolLabel">Benzene · C₆H₆ · CAS 71-43-2</div>
+              <div class="hud-corner-tl" id="heroMolLabel">Benzene Â· Câ‚†Hâ‚† Â· CAS 71-43-2</div>
               <div id="heroMoleculeCanvas" style="width:100%;height:100%;"></div>
               <div class="hud-corner-br">
-                <button type="button" class="mol-switch-pill is-active" data-mol="benzene">C₆H₆</button>
-                <button type="button" class="mol-switch-pill" data-mol="acetone">C₃H₆O</button>
-                <button type="button" class="mol-switch-pill" data-mol="sulfuric">H₂SO₄</button>
-                <button type="button" class="mol-switch-pill" data-mol="ethanol">C₂H₅OH</button>
+                <button type="button" class="mol-switch-pill is-active" data-mol="benzene">Câ‚†Hâ‚†</button>
+                <button type="button" class="mol-switch-pill" data-mol="acetone">Câ‚ƒHâ‚†O</button>
+                <button type="button" class="mol-switch-pill" data-mol="sulfuric">Hâ‚‚SOâ‚„</button>
+                <button type="button" class="mol-switch-pill" data-mol="ethanol">Câ‚‚Hâ‚…OH</button>
               </div>
+            </div>
+          </div>
+
+          <div class="hero-spec-bar" aria-label="Key System Specifications">
+            <div class="hero-spec-cell">
+              <span>Compliance Benchmark</span>
+              <strong>99.9% OSHA Â· REACH</strong>
+            </div>
+            <div class="hero-spec-cell">
+              <span>Emergency SDS Recall</span>
+              <strong>&lt; 0.4s 16-Section Lookup</strong>
+            </div>
+            <div class="hero-spec-cell">
+              <span>Containment Grid</span>
+              <strong>420+ Thermistor Nodes</strong>
+            </div>
+            <div class="hero-spec-cell">
+              <span>Custody Standard</span>
+              <strong>21 CFR Part 11 Ledger</strong>
             </div>
           </div>
         </div>
@@ -65,7 +87,7 @@
       <div class="ct-container">
         <div class="section-header gsap-reveal" style="margin-bottom:1.25rem;">
           <div>
-            <div class="section-eyebrow"><span class="pulse-dot"></span> SECTION 02/08 · KINETIC LAB PULSE</div>
+            <div class="section-eyebrow"><span class="pulse-dot"></span> KINETIC LAB PULSE</div>
             <h2>Continuous <span class="serif-emphasis">Containment</span> Stream</h2>
           </div>
           <span class="badge badge-coral">420+ ACTIVE SENSOR NODES</span>
@@ -73,35 +95,43 @@
 
         <div class="marquee-viewport" style="margin-bottom:12px;">
           <div class="marquee-track">
-            <span class="marquee-chip"><span class="pulse-dot" style="width:7px;height:7px;border-radius:50%;background:var(--accent-coral);"></span> CAS 67-64-1 · ACETONE · ZONE-A 17.6°C</span>
-            <span class="marquee-chip">OSHA HAZCOM 2012 · 100% MAPPED</span>
-            <span class="marquee-chip">CAS 7664-93-9 · H₂SO₄ · ACID CABINET C-02</span>
-            <span class="marquee-chip">EU REACH ANNEX XVII · ACTIVE MONITOR</span>
-            <span class="marquee-chip">CAS 7722-84-1 · H₂O₂ 30% · CRYO 5.8°C</span>
+            <span class="marquee-chip"><span class="pulse-dot" style="width:7px;height:7px;border-radius:50%;background:var(--accent-coral);"></span> CAS 67-64-1 Â· ACETONE Â· ZONE-A 17.6Â°C</span>
+            <span class="marquee-chip">OSHA HAZCOM 2012 Â· 100% MAPPED</span>
+            <span class="marquee-chip">CAS 7664-93-9 Â· Hâ‚‚SOâ‚„ Â· ACID CABINET C-02</span>
+            <span class="marquee-chip">EU REACH ANNEX XVII Â· ACTIVE MONITOR</span>
+            <span class="marquee-chip">CAS 7722-84-1 Â· Hâ‚‚Oâ‚‚ 30% Â· CRYO 5.8Â°C</span>
             <span class="marquee-chip">ZERO-INCIDENT SEGREGATION MATRIX</span>
-            <span class="marquee-chip"><span class="pulse-dot" style="width:7px;height:7px;border-radius:50%;background:var(--accent-coral);"></span> CAS 67-64-1 · ACETONE · ZONE-A 17.6°C</span>
-            <span class="marquee-chip">OSHA HAZCOM 2012 · 100% MAPPED</span>
-            <span class="marquee-chip">CAS 7664-93-9 · H₂SO₄ · ACID CABINET C-02</span>
-            <span class="marquee-chip">EU REACH ANNEX XVII · ACTIVE MONITOR</span>
-            <span class="marquee-chip">CAS 7722-84-1 · H₂O₂ 30% · CRYO 5.8°C</span>
+            <span class="marquee-chip"><span class="pulse-dot" style="width:7px;height:7px;border-radius:50%;background:var(--accent-coral);"></span> CAS 67-64-1 Â· ACETONE Â· ZONE-A 17.6Â°C</span>
+            <span class="marquee-chip">OSHA HAZCOM 2012 Â· 100% MAPPED</span>
+            <span class="marquee-chip">CAS 7664-93-9 Â· Hâ‚‚SOâ‚„ Â· ACID CABINET C-02</span>
+            <span class="marquee-chip">EU REACH ANNEX XVII Â· ACTIVE MONITOR</span>
+            <span class="marquee-chip">CAS 7722-84-1 Â· Hâ‚‚Oâ‚‚ 30% Â· CRYO 5.8Â°C</span>
             <span class="marquee-chip">ZERO-INCIDENT SEGREGATION MATRIX</span>
           </div>
         </div>
 
         <div class="marquee-viewport" style="margin-bottom:1.5rem;">
           <div class="marquee-track reverse">
-            <span class="marquee-chip">16-SECTION SDS · 0.4s EMERGENCY RECALL</span>
-            <span class="marquee-chip">ISO 45001 · FUME HOOD 112 FPM NOMINAL</span>
-            <span class="marquee-chip">CAS 26628-22-8 · SODIUM AZIDE · DUAL LOCK</span>
-            <span class="marquee-chip">EPA SARA TIER II · RCRA MANIFEST SYNC</span>
-            <span class="marquee-chip">21 CFR PART 11 · IMMUTABLE CUSTODY LOG</span>
-            <span class="marquee-chip">16-SECTION SDS · 0.4s EMERGENCY RECALL</span>
-            <span class="marquee-chip">ISO 45001 · FUME HOOD 112 FPM NOMINAL</span>
-            <span class="marquee-chip">CAS 26628-22-8 · SODIUM AZIDE · DUAL LOCK</span>
-            <span class="marquee-chip">EPA SARA TIER II · RCRA MANIFEST SYNC</span>
-            <span class="marquee-chip">21 CFR PART 11 · IMMUTABLE CUSTODY LOG</span>
+            <span class="marquee-chip">16-SECTION SDS Â· 0.4s EMERGENCY RECALL</span>
+            <span class="marquee-chip">ISO 45001 Â· FUME HOOD 112 FPM NOMINAL</span>
+            <span class="marquee-chip">CAS 26628-22-8 Â· SODIUM AZIDE Â· DUAL LOCK</span>
+            <span class="marquee-chip">EPA SARA TIER II Â· RCRA MANIFEST SYNC</span>
+            <span class="marquee-chip">21 CFR PART 11 Â· IMMUTABLE CUSTODY LOG</span>
+            <span class="marquee-chip">16-SECTION SDS Â· 0.4s EMERGENCY RECALL</span>
+            <span class="marquee-chip">ISO 45001 Â· FUME HOOD 112 FPM NOMINAL</span>
+            <span class="marquee-chip">CAS 26628-22-8 Â· SODIUM AZIDE Â· DUAL LOCK</span>
+            <span class="marquee-chip">EPA SARA TIER II Â· RCRA MANIFEST SYNC</span>
+            <span class="marquee-chip">21 CFR PART 11 Â· IMMUTABLE CUSTODY LOG</span>
           </div>
         </div>
+
+        <div class="kinetic-watermark" aria-hidden="true">
+          <div class="kinetic-watermark-track">MOLECULAR Â· CONTAINMENT Â· TELEMETRY Â· ZERO EXPOSURE</div>
+        </div>
+
+        <p class="cine-scrub-statement" data-cine-scrub="true" style="margin-bottom:2rem;">
+          Every volatile solvent, cryogenic oxidizer, and mineral acid inside ChemTrack streams real-time thermal, volume, and compatibility telemetry into one crystalline ledger.
+        </p>
 
         <div class="split-asymmetric gsap-stagger">
           <div class="glass-card split-asymmetric" style="padding:24px;align-items:center;">
@@ -129,11 +159,11 @@
       <div class="ct-container">
         <div class="section-header gsap-reveal">
           <div>
-            <div class="section-eyebrow"><span class="pulse-dot"></span> SECTION 03/08 · LIVE TANK TELEMETRY</div>
+            <div class="section-eyebrow"><span class="pulse-dot"></span> LIVE TANK TELEMETRY</div>
             <h2>Liquid Stock Level <span class="serif-emphasis">Bento Grid</span></h2>
           </div>
           <p class="section-desc">
-            Every volumetric gauge binds directly to live <code>localStorage</code> ledger state—dispenses from the Researcher Dashboard or Admin edits pulse across these tanks in real time.
+            Every volumetric gauge binds directly to live <code>localStorage</code> ledger stateâ€”dispenses from the Researcher Dashboard or Admin edits pulse across these tanks in real time.
           </p>
         </div>
 
@@ -141,27 +171,35 @@
       </div>
     </section>
 
-    <!-- SECTION 4: GHS Hazard & Compliance Radar -->
-    <section class="ct-section" data-section="4">
+    <!-- SECTION 4: GHS Hazard & Compliance Radar (Obsidian Contrast Chapter) -->
+    <section class="ct-section ct-section-obsidian" data-section="4">
       <div class="ct-container">
         <div class="section-header gsap-reveal">
           <div>
-            <div class="section-eyebrow"><span class="pulse-dot"></span> SECTION 04/08 · GHS COMPLIANCE RADAR</div>
+            <div class="section-eyebrow"><span class="pulse-dot"></span> GHS COMPLIANCE RADAR</div>
             <h2>Orbital Hazard &amp; <span class="serif-emphasis">Audit Radar</span></h2>
           </div>
-          <a href="compliance.html" class="btn btn-glass" data-cursor="AUDIT">Full Compliance Matrix →</a>
+          <a href="compliance.html" class="btn btn-glass" data-cursor="AUDIT">Full Compliance Matrix â†’</a>
         </div>
 
         <div class="glass-panel" style="padding:clamp(1.5rem,3vw,2.6rem);">
           <div class="split-asymmetric-rev" style="align-items:center;">
-            <div class="orbital-radar-wrap">
-              <div class="orbital-ring orbital-spin-scroll" style="width:100%;height:100%;"></div>
-              <div class="orbital-ring orbital-spin-scroll" style="width:74%;height:74%;border-style:solid;opacity:0.45;"></div>
-              <div class="orbital-ring" style="width:48%;height:48%;background:radial-gradient(circle, rgba(255,133,89,0.22), transparent 72%);"></div>
-              <div style="text-align:center;position:relative;z-index:2;">
+            <div class="orbital-radar-wrap" aria-label="3D Orbital Compliance Gyroscope">
+              <div class="orbital-gyro-plane">
+                <div style="position:absolute;width:100%;height:100%;transform:translateZ(24px);display:grid;place-items:center;">
+                  <div class="orbital-ring orbital-spin-scroll" style="width:100%;height:100%;border-color:rgba(56,189,248,0.48);"></div>
+                </div>
+                <div style="position:absolute;width:76%;height:76%;transform:translateZ(0px);display:grid;place-items:center;">
+                  <div class="orbital-ring orbital-spin-scroll" style="width:100%;height:100%;border-style:solid;border-color:rgba(232,141,114,0.36);opacity:0.62;"></div>
+                </div>
+                <div style="position:absolute;width:54%;height:54%;transform:translateZ(-26px);display:grid;place-items:center;">
+                  <div class="orbital-ring orbital-spin-scroll" style="width:100%;height:100%;background:radial-gradient(circle, rgba(56,189,248,0.22), transparent 72%);"></div>
+                </div>
+              </div>
+              <div class="orbital-radar-core">
                 <span class="mono-tag" style="color:var(--accent-coral);">LIVE COMPLIANCE SCORE</span>
                 <div id="homeComplianceScore" class="font-mono text-gradient" style="font-size:clamp(2.4rem,4.5vw,3.4rem);font-weight:700;line-height:1.1;margin:8px 0;">98.7%</div>
-                <span class="badge badge-safe">OSHA · REACH · ISO 45001</span>
+                <span class="badge badge-safe">OSHA Â· REACH Â· ISO 45001</span>
               </div>
             </div>
 
@@ -176,7 +214,7 @@
       <div class="ct-container">
         <div class="section-header gsap-reveal">
           <div>
-            <div class="section-eyebrow"><span class="pulse-dot"></span> SECTION 05/08 · REACTIVITY GUARD</div>
+            <div class="section-eyebrow"><span class="pulse-dot"></span> REACTIVITY GUARD</div>
             <h2>Co-Storage <span class="serif-emphasis">Compatibility</span> Matrix</h2>
           </div>
           <p class="section-desc">
@@ -200,12 +238,12 @@
       </div>
     </section>
 
-    <!-- SECTION 6 (NEW): Live FTIR Vapor Resonance Monitor & Incident Simulator -->
-    <section class="ct-section" data-section="6">
+    <!-- SECTION 6 (NEW): Live FTIR Vapor Resonance Monitor & Incident Simulator (Obsidian Telemetry) -->
+    <section class="ct-section ct-section-obsidian" data-section="6">
       <div class="ct-container">
         <div class="section-header gsap-reveal">
           <div>
-            <div class="section-eyebrow"><span class="pulse-dot"></span> SECTION 06/08 · FTIR VAPOR TELEMETRY</div>
+            <div class="section-eyebrow"><span class="pulse-dot"></span> FTIR VAPOR TELEMETRY</div>
             <h2>Live Resonance &amp; <span class="serif-emphasis">Incident</span> Simulator</h2>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -224,11 +262,11 @@
             <div class="glass-card" style="padding:22px;display:flex;flex-direction:column;gap:12px;" data-tilt="off">
               <div style="display:flex;justify-content:space-between;align-items:center;">
                 <span class="mono-tag" style="color:var(--ink-muted);">AUTOMATED RESPONSE</span>
-                <span id="homeSimStatusBadge" class="badge badge-safe">NOMINAL · 0.02 ppm VOC</span>
+                <span id="homeSimStatusBadge" class="badge badge-safe">NOMINAL Â· 0.02 ppm VOC</span>
               </div>
               <h3 style="font-size:1.2rem;">Containment Dispatch State</h3>
               <p id="homeSimActionText" style="font-size:0.9rem;">All 4 zones within nominal TLV limits. Fume hood exhaust running at 112 fpm.</p>
-              <a href="admin.html" class="btn btn-glass btn-sm" style="align-self:flex-start;">Inspect Zone Locks →</a>
+              <a href="admin.html" class="btn btn-glass btn-sm" style="align-self:flex-start;">Inspect Zone Locks â†’</a>
             </div>
           </div>
         </div>
@@ -240,17 +278,21 @@
       <div class="ct-container">
         <div class="section-header gsap-reveal">
           <div>
-            <div class="section-eyebrow"><span class="pulse-dot"></span> SECTION 07/08 · DOMAIN DEPLOYMENTS</div>
+            <div class="section-eyebrow"><span class="pulse-dot"></span> DOMAIN DEPLOYMENTS</div>
             <h2>Engineered Across <span class="serif-emphasis">High-Stakes</span> Sectors</h2>
           </div>
-          <a href="about.html" class="btn btn-glass" data-cursor="ARCH">Architecture Specs →</a>
+          <a href="about.html" class="btn btn-glass" data-cursor="ARCH">Architecture Specs â†’</a>
+        </div>
+
+        <div class="kinetic-watermark" aria-hidden="true">
+          <div class="kinetic-watermark-track">OSHA HAZCOM Â· EU REACH Â· ISO 45001 Â· EPA TIER II</div>
         </div>
 
         <div class="stagger-grid-4 gsap-stagger" style="padding-bottom:18px;">
           <article class="glass-card sector-photo-card" data-cursor="SECTOR">
             <div class="sector-photo-media">
               <img src="assets/sector-pharma.jpg" alt="Pharmaceutical GMP synthesis containment suite">
-              <div class="photo-caption-hud"><span>01 · PHARMA R&amp;D</span><span>ISO 5</span></div>
+              <div class="photo-caption-hud"><span>01 Â· PHARMA R&amp;D</span><span>ISO 5</span></div>
             </div>
             <div class="sector-photo-body">
               <h3 style="margin-bottom:8px;">GMP Synthesis Suites</h3>
@@ -260,7 +302,7 @@
           <article class="glass-card sector-photo-card" data-cursor="SECTOR">
             <div class="sector-photo-media">
               <img src="assets/sector-semiconductor.jpg" alt="Semiconductor cleanroom quartz wet bench">
-              <div class="photo-caption-hud"><span>02 · SEMICONDUCTOR</span><span>CLASS 100</span></div>
+              <div class="photo-caption-hud"><span>02 Â· SEMICONDUCTOR</span><span>CLASS 100</span></div>
             </div>
             <div class="sector-photo-body">
               <h3 style="margin-bottom:8px;">Cleanroom Wet Benches</h3>
@@ -270,7 +312,7 @@
           <article class="glass-card sector-photo-card" data-cursor="SECTOR">
             <div class="sector-photo-media">
               <img src="assets/sector-cryo.jpg" alt="Cryogenic reagent dewars and frosted glass vials">
-              <div class="photo-caption-hud"><span>03 · CRYO &amp; ENERGY</span><span>-196°C</span></div>
+              <div class="photo-caption-hud"><span>03 Â· CRYO &amp; ENERGY</span><span>-196Â°C</span></div>
             </div>
             <div class="sector-photo-body">
               <h3 style="margin-bottom:8px;">Analytical &amp; Cryo Facilities</h3>
@@ -280,7 +322,7 @@
           <article class="glass-card sector-photo-card" data-cursor="SECTOR">
             <div class="sector-photo-media">
               <img src="assets/compliance-vault.jpg" alt="Automated chemical storage vault cabinets">
-              <div class="photo-caption-hud"><span>04 · ACADEMIA</span><span>DUAL LOCK</span></div>
+              <div class="photo-caption-hud"><span>04 Â· ACADEMIA</span><span>DUAL LOCK</span></div>
             </div>
             <div class="sector-photo-body">
               <h3 style="margin-bottom:8px;">Bio-Safety Core Vaults</h3>
@@ -295,9 +337,9 @@
     <section class="ct-section ct-section-footer" data-section="8">
       <div class="ct-container">
         <div class="conic-glow-frame" style="margin-bottom:2rem;">
-          <div class="glass-panel cta-banner" style="margin-bottom:0;">
+          <div class="glass-panel cta-banner cta-banner--obsidian" style="margin-bottom:0;">
             <div>
-              <span class="mono-tag" style="color:var(--accent-hazard);">SECTION 08/08 · ZERO-INCIDENT PROTOCOL</span>
+              <span class="mono-tag" style="color:var(--accent-hazard);">ZERO-INCIDENT PROTOCOL</span>
               <h2 style="margin-top:8px;">Ready to Synchronize Your <span class="serif-emphasis">Chemical Vault</span>?</h2>
               <p style="margin-top:8px;max-width:54ch;">Sign into the Researcher Dispense Bench or Admin Command Center with live one-click demo credentials.</p>
             </div>
@@ -321,3 +363,4 @@
   <script src="js/app.js"></script>
 </body>
 </html>
+

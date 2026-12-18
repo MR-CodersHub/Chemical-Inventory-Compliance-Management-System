@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Command Center — ChemTrack</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230D9488'/%3E%3Cpath d='M24 14h16M27 14v12L14 48a4 4 0 0 0 3.5 6h29a4 4 0 0 0 3.5-6L37 26V14' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F4C81'/%3E%3Cpath d='M24 14h16M27 14v12L14 48a4 4 0 0 0 3.5 6h29a4 4 0 0 0 3.5-6L37 26V14' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400..600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400..500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/data.js"></script>
 </head>
@@ -19,7 +19,7 @@
         <div class="glass-panel" style="padding:clamp(1.6rem,3vw,2.6rem);margin-bottom:1.4rem;">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
             <div>
-              <div class="section-eyebrow"><span class="pulse-dot"></span> SECTION 01/06 · ADMIN COMMAND CENTER</div>
+              <div class="section-eyebrow"><span class="pulse-dot"></span> ADMIN COMMAND CENTER</div>
               <h1>Chemical Vault <span class="serif-emphasis">Command</span></h1>
               <p id="adminUserTitle" class="font-mono" style="font-size:0.84rem;margin-top:6px;">Marcus Thorne · Chief Safety Officer</p>
             </div>
@@ -30,7 +30,7 @@
             </div>
           </div>
         </div>
-        <div class="grid-4" id="adminKpiGrid"></div>
+        <div class="grid-4 gsap-stagger" id="adminKpiGrid"></div>
       </div>
     </section>
 
@@ -39,7 +39,7 @@
       <div class="ct-container">
         <div class="section-header gsap-reveal">
           <div>
-            <div class="section-eyebrow"><span class="pulse-dot"></span> SECTION 02/06 · STOCK &amp; BATCH CRUD</div>
+            <div class="section-eyebrow"><span class="pulse-dot"></span> STOCK &amp; BATCH CONTROL</div>
             <h2>Live Inventory <span class="serif-emphasis">CRUD Manager</span></h2>
           </div>
           <div style="min-width:0;width:min(260px,100%);">
@@ -71,7 +71,7 @@
       <div class="ct-container">
         <div class="section-header gsap-reveal">
           <div>
-            <div class="section-eyebrow"><span class="pulse-dot"></span> SECTION 03/06 · CONTAINMENT ZONES</div>
+            <div class="section-eyebrow"><span class="pulse-dot"></span> CONTAINMENT ZONES</div>
             <h2>Storage Zones &amp; <span class="serif-emphasis">Temp Telemetry</span></h2>
           </div>
         </div>
@@ -84,7 +84,7 @@
       <div class="ct-container">
         <div class="section-header gsap-reveal">
           <div>
-            <div class="section-eyebrow"><span class="pulse-dot"></span> SECTION 04/06 · SDS &amp; AUDITS</div>
+            <div class="section-eyebrow"><span class="pulse-dot"></span> SDS &amp; AUDITS</div>
             <h2>SDS Verification &amp; <span class="serif-emphasis">Inspections</span></h2>
           </div>
         </div>
@@ -97,7 +97,7 @@
       <div class="ct-container">
         <div class="section-header gsap-reveal">
           <div>
-            <div class="section-eyebrow"><span class="pulse-dot"></span> SECTION 05/06 · CUSTODY &amp; REQUESTS</div>
+            <div class="section-eyebrow"><span class="pulse-dot"></span> CUSTODY &amp; REQUESTS</div>
             <h2>Replenishment Queue &amp; <span class="serif-emphasis">Movement Logs</span></h2>
           </div>
         </div>
@@ -130,7 +130,7 @@
       <div class="ct-container">
         <div class="glass-panel cta-banner">
           <div>
-            <span class="mono-tag" style="color:var(--accent-coral);">SECTION 06/06 · SYSTEM AUDIT EXPORT</span>
+            <span class="mono-tag" style="color:var(--accent-coral);">SYSTEM AUDIT EXPORT</span>
             <h2 style="margin-top:8px;">Export Full <span class="serif-emphasis">Regulatory Dossier</span></h2>
             <p style="margin-top:8px;max-width:54ch;">Generate machine-readable JSON state backups, CSV inventory sheets, or print-formatted safety compliance manifests.</p>
           </div>
@@ -222,6 +222,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="js/three-molecule.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
